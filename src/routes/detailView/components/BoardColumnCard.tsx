@@ -1,0 +1,100 @@
+import { CircleFadingPlus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import TaskCard from "./TaskCard";
+import { useContext, useState } from "react";
+import type { Task } from "@/types/BoardItem";
+import { Card } from "@/components/ui/card";
+import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
+
+type BoardColumnCardProps = {
+  boardTitle: string;
+  tasks: Task[];
+};
+
+function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
+  const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
+  const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
+  const { board, dispatchBoard } = useContext(BoardDetailViewContext);
+  const { startDragging, setStartDragging } = useContext(
+    BoardDetailViewContext,
+  );
+
+  const taskContent = tasks.map((task) => (
+    <TaskCard key={task.id} task={task} />
+  ));
+
+  function handleDrop(event: React.DragEvent<HTMLDivElement>) {
+    const taskId: string = event.dataTransfer.getData("taskId");
+    const selectedTask: Task | undefined = board.tasks.find(
+      (task) => task.id === taskId,
+    );
+
+    if (!selectedTask) {
+      return;
+    }
+
+    dispatchBoard({
+      type: "UPDATE_TASK",
+      value: { ...selectedTask, status: boardTitle },
+    });
+
+    setStartDragging(false);
+    setIsDraggingOver(false);
+  }
+
+  function displayBoardColumnContent() {
+    if (startDragging && startDragging !== boardTitle) {
+      return (
+        <>
+          <Card
+            className={`absolute inset-0 top-2 bottom-2 left-2 right-2 bg-background/90 flex flex-row justify-center items-center gap-2 ${isDraggingOver && "border border-primary"}`}
+          >
+            <CircleFadingPlus />
+            <p>Hier ablegen</p>
+          </Card>
+          {tasks && tasks.length !== 0 && taskContent}
+        </>
+      );
+    } else if (!tasks || tasks.length === 0) {
+      return <em className="text-xs mt-6">Keine Tasks vorhanden</em>;
+    } else {
+      return taskContent;
+    }
+  }
+
+  return (
+    <div
+      data-attribute={boardTitle}
+      className="border border-chart-5 rounded-lg overflow-hidden sm:w-72"
+      onDragEnter={() => setIsDraggingOver(true)}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setIsDraggingOver(true);
+      }}
+      onDragEnd={() => setIsDraggingOver(false)}
+      onDragLeave={() => setIsDraggingOver(false)}
+      onDrop={(e) => handleDrop(e)}
+    >
+      <div className="flex justify-between items-center border-b border-chart-5">
+        <div className="inline-flex items-baseline p-4">
+          <h3 className="font-semibold text-sm">{boardTitle}</h3>
+          <span className="ml-2 text-sm">{tasks.length}</span>
+        </div>
+        <Button
+          variant="ghost"
+          className="mr-4"
+          onClick={() =>
+            setDisplayCreateTaskView({ isVisible: true, column: boardTitle })
+          }
+        >
+          <Plus size="20" />
+        </Button>
+      </div>
+      <div className="p-2 min-h-36 flex flex-col gap-2 items-center relative">
+        {displayBoardColumnContent()}
+      </div>
+    </div>
+  );
+}
+
+export default BoardColumnCard;
