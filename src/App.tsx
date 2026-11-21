@@ -9,8 +9,6 @@ import ProfileView from "./routes/profileView/ProfileView";
 import DetailView from "./routes/detailView/DetailView";
 import Layout from "./components/layout/Layout";
 import { UserNameProvider } from "./context/UserNameProvider";
-import { fetchBoardsFromSupabase } from "./lib/api";
-import { useEffect } from "react";
 
 const router = createBrowserRouter([
   {

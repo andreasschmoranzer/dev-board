@@ -3,8 +3,6 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 
-document.body.classList.add("bg-secondary/60");
-
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

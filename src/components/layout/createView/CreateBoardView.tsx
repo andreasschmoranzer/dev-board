@@ -2,25 +2,23 @@ import { X } from "lucide-react";
 import { Button } from "../../ui/button";
 import { useFormInput } from "@/hooks/useFormInput";
 import { useState } from "react";
-import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 import { Input } from "@/components/ui/input";
 import type { BoardItem } from "@/types/BoardItem";
-import { insertBoard } from "@/lib/api";
 
 type CreateBoardViewProps = {
-  setBoards: React.Dispatch<BoardsManagementAction>;
   setDisplayCreateBoardView: React.Dispatch<React.SetStateAction<boolean>>;
+  onAddBoard: (board: BoardItem) => void;
 };
 
 function CreateBoardView({
-  setBoards,
   setDisplayCreateBoardView,
+  onAddBoard,
 }: CreateBoardViewProps) {
   const [displayInputLabel, setDisplayInputLabel] = useState<boolean>(true);
 
   const inputProps = useFormInput("");
 
-  async function addNewBoard() {
+  function addNewBoard() {
     if (inputProps.value === "") {
       inputProps.handleInputError("", "Bitte füge einen Board-Titel hinzu!");
       return;
@@ -33,18 +31,14 @@ function CreateBoardView({
       tasks: [],
     };
 
-    const boardToInsert = await insertBoard(newBoard);
+    onAddBoard(newBoard);
 
-    if (boardToInsert) {
-      setBoards({ type: "ADD_BOARD", value: boardToInsert });
-      inputProps.setInputValue("");
-      setDisplayCreateBoardView(false);
-    }
+    inputProps.setInputValue("");
   }
 
   return (
-    <div className=" bg-secondary/70 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
-      <div className="border border-border bg-secondary p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
+    <div className=" bg-background/70 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+      <div className="border border-border bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
         <div className="text-right">
           <Button
             variant="ghost"

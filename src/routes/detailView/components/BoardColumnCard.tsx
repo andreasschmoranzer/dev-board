@@ -76,7 +76,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className="border border-chart-5 rounded-lg overflow-hidden sm:w-72"
+      className="bg-background border rounded-xl overflow-hidden sm:w-72"
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();
@@ -86,7 +86,7 @@ function BoardColumnCard({
       onDragLeave={() => setIsDraggingOver(false)}
       onDrop={(e) => handleDrop(e)}
     >
-      <div className="flex justify-between items-center border-b border-chart-5">
+      <div className="flex justify-between items-center border-b">
         <div className="inline-flex items-baseline p-4">
           <h3 className="font-semibold text-sm">{boardTitle}</h3>
           <span className="ml-2 text-sm">{tasks.length}</span>

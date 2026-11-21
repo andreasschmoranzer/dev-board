@@ -1,12 +1,16 @@
 import CreateBoardView from "@/components/layout/createView/CreateBoardView";
 import BoardCard from "./components/BoardCard";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { CirclePlus } from "lucide-react";
 import { useEffect, useReducer, useState } from "react";
 import { useBoardsManagementReducer } from "@/hooks/boardsManagementReducer";
-import { deleteBoardFromSupabase, fetchBoardsFromSupabase } from "@/lib/api";
-import { toast } from "@/components/ui/toast";
+import {
+  deleteBoardFromSupabase,
+  fetchBoardsFromSupabase,
+  insertBoard,
+} from "@/lib/api";
 import type { BoardItem } from "@/types/BoardItem";
+import { toast } from "@/components/ui/toast";
 
 function OverView() {
   const [boards, setBoards] = useReducer(useBoardsManagementReducer, []);
@@ -30,8 +34,26 @@ function OverView() {
     fetchBoards();
   }, []);
 
-  function handleDeleteBoard(board: BoardItem) {
-    setBoards({ type: "REMOVE_BOARD", value: board });
+  async function handleAddBoard(board: BoardItem) {
+    const boardToInsert = await insertBoard(board);
+
+    if (boardToInsert) {
+      setBoards({ type: "ADD_BOARD", value: boardToInsert });
+      setDisplayCreateBoardView(false);
+    }
+  }
+
+  async function handleDeleteBoard(board: BoardItem) {
+    const boardToDelete = await deleteBoardFromSupabase(board.boardId);
+
+    if (boardToDelete) {
+      setBoards({ type: "REMOVE_BOARD", value: board });
+      toast.add({
+        type: "error",
+        description: "Das Board " + board.title + " wurde gelöscht",
+        priority: "high",
+      });
+    }
   }
 
   return (
@@ -39,22 +61,22 @@ function OverView() {
       {displayCreateBoardView && (
         //Hier könnte man auch mit der ShadCn Komponente Dialog arbeiten.
         <CreateBoardView
-          setBoards={setBoards}
           setDisplayCreateBoardView={setDisplayCreateBoardView}
+          onAddBoard={handleAddBoard}
         />
       )}
-      <div className="w-[90%] max-w-96 mx-auto mt-6 flex justify-between items-center sm:max-w-[unset]">
+      <div className="w-[90%] max-w-96 mx-auto mt-10 flex justify-between items-center sm:max-w-[unset]">
         <h1 className="font-bold text-xl ">Meine Boards</h1>
         <Button
           variant="primary"
           size="lg"
           onClick={() => setDisplayCreateBoardView(true)}
         >
-          <Plus />
+          <CirclePlus />
           Neues Board
         </Button>
       </div>
-      <div className="w-[90%] max-w-96 mx-auto mt-6 grid gap-4 sm:max-w-[unset] sm:grid-cols-2 lg:grid-cols-3">
+      <div className="w-[90%] max-w-96 mx-auto mt-10 grid gap-4 sm:max-w-[unset] sm:grid-cols-2 sm:mt-6 lg:grid-cols-3">
         {boards.length === 0 ? (
           <em>Es wurden noch keine Boards angelegt ...</em>
         ) : (
