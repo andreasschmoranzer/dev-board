@@ -9,9 +9,16 @@ import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 type BoardColumnCardProps = {
   boardTitle: string;
   tasks: Task[];
+  onDeleteTask: (task: Task) => void;
+  onUpdateTask: (task: Task) => void;
 };
 
-function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
+function BoardColumnCard({
+  boardTitle,
+  tasks,
+  onDeleteTask,
+  onUpdateTask,
+}: BoardColumnCardProps) {
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
   const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
   const { board, dispatchBoard } = useContext(BoardDetailViewContext);
@@ -20,23 +27,27 @@ function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
   );
 
   const taskContent = tasks.map((task) => (
-    <TaskCard key={task.id} task={task} />
+    <TaskCard key={task.taskId} task={task} onDeleteTask={onDeleteTask} />
   ));
 
   function handleDrop(event: React.DragEvent<HTMLDivElement>) {
     const taskId: string = event.dataTransfer.getData("taskId");
     const selectedTask: Task | undefined = board.tasks.find(
-      (task) => task.id === taskId,
+      (task) => task.taskId === taskId,
     );
 
     if (!selectedTask) {
       return;
     }
 
-    dispatchBoard({
+    console.log(boardTitle);
+
+    onUpdateTask({ ...selectedTask, status: boardTitle });
+
+    /* dispatchBoard({
       type: "UPDATE_TASK",
       value: { ...selectedTask, status: boardTitle },
-    });
+    }); */
 
     setStartDragging(false);
     setIsDraggingOver(false);

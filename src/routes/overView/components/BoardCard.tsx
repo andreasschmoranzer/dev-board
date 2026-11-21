@@ -2,27 +2,34 @@ import { Dot, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import type { BoardItem } from "@/types/BoardItem";
+import { deleteBoardFromSupabase } from "@/lib/api";
 import { toast } from "@/components/ui/toast";
-import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 
 type BoardCardProps = {
   board: BoardItem;
-  setBoards: React.ActionDispatch<[action: BoardsManagementAction]>;
+  onDeleteBoard: (board: BoardItem) => void;
 };
 
-function BoardCard({ board, setBoards }: BoardCardProps) {
-  function deleteBoard(event: React.MouseEvent<HTMLButtonElement>) {
+function BoardCard({ board, onDeleteBoard }: BoardCardProps) {
+  async function deleteBoard(event: React.MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
-    setBoards({ type: "REMOVE_BOARD", value: board });
-    toast.add({
-      type: "error",
-      description: "Das Board " + board.title + " wurde gelöscht",
-      priority: "high",
-    });
+
+    const boardToDelete = await deleteBoardFromSupabase(board.boardId);
+
+    if (boardToDelete) {
+      onDeleteBoard(board);
+      toast.add({
+        type: "error",
+        description: "Das Board " + board.title + " wurde gelöscht",
+        priority: "high",
+      });
+    } else {
+      console.error("Error deleting board:", board);
+    }
   }
 
   return (
-    <Link to={`/devboards/boards/${board.id}`}>
+    <Link to={`/devboards/boards/${board.boardId}`}>
       <section className="group flex justify-between border border-chart-5 rounded-lg p-8 hover:cursor-pointer hover:shadow-lg transition-all">
         <div>
           <h3 className="font-bold text-lg group-hover:underline group-hover:underline-offset-1">

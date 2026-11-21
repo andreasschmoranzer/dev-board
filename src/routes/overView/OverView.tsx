@@ -2,20 +2,37 @@ import CreateBoardView from "@/components/layout/createView/CreateBoardView";
 import BoardCard from "./components/BoardCard";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { useBoardsManagementReducer } from "@/hooks/boardsManagementReducer";
-import { fetchBoardsFromLocalStorage } from "@/lib/api";
+import { deleteBoardFromSupabase, fetchBoardsFromSupabase } from "@/lib/api";
+import { toast } from "@/components/ui/toast";
+import type { BoardItem } from "@/types/BoardItem";
 
 function OverView() {
-  const [boards, setBoards] = useReducer(
-    useBoardsManagementReducer,
-    [],
-    fetchBoardsFromLocalStorage,
-  );
+  const [boards, setBoards] = useReducer(useBoardsManagementReducer, []);
   const [displayCreateBoardView, setDisplayCreateBoardView] =
     useState<boolean>(false);
 
   /* Hier evtl. die Funktionen um eine Board hinzuzufügen und zu löschen definieren und über Prop Drilling weitergeben. */
+
+  async function fetchBoards() {
+    const boards = await fetchBoardsFromSupabase();
+
+    boards.sort(
+      (boardA, boardB) =>
+        Date.parse(boardB.created_at ?? "") -
+        Date.parse(boardA.created_at ?? ""),
+    );
+    setBoards({ type: "SET_BOARDS", value: boards });
+  }
+
+  useEffect(() => {
+    fetchBoards();
+  }, []);
+
+  function handleDeleteBoard(board: BoardItem) {
+    setBoards({ type: "REMOVE_BOARD", value: board });
+  }
 
   return (
     <>
@@ -42,7 +59,11 @@ function OverView() {
           <em>Es wurden noch keine Boards angelegt ...</em>
         ) : (
           boards.map((board) => (
-            <BoardCard key={board.id} board={board} setBoards={setBoards} />
+            <BoardCard
+              key={board.boardId}
+              board={board}
+              onDeleteBoard={handleDeleteBoard}
+            />
           ))
         )}
       </div>

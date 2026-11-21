@@ -4,7 +4,10 @@ import React, { createContext } from "react";
 
 export const BoardDetailViewContext = createContext<{
   startDragging: string | boolean;
-  displayCreateTaskView: { isVisible: boolean; column: string };
+  displayCreateTaskView: {
+    isVisible: boolean;
+    column: "ToDo" | "InProgress" | "Done";
+  };
   board: BoardItem;
   toEditTask: Task | undefined;
 
@@ -16,17 +19,15 @@ export const BoardDetailViewContext = createContext<{
   setToEditTask: React.Dispatch<React.SetStateAction<Task | undefined>>;
 }>({
   startDragging: false,
-  displayCreateTaskView: { isVisible: false, column: "" },
+  displayCreateTaskView: {
+    isVisible: false,
+    column: "ToDo",
+  },
   board: {
-    id: "",
+    boardId: "",
+    created_at: "",
     title: "",
-    tasks: [
-      {
-        id: "",
-        status: "",
-        title: "",
-      },
-    ],
+    tasks: [],
   },
   toEditTask: undefined,
   setStartDragging: () => {},

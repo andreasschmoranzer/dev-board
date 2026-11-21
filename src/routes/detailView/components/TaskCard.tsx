@@ -5,7 +5,13 @@ import type { Task } from "@/types/BoardItem";
 import { useContext } from "react";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
-function TaskCard({ task }: { task: Task }) {
+function TaskCard({
+  task,
+  onDeleteTask,
+}: {
+  task: Task;
+  onDeleteTask: (task: Task) => void;
+}) {
   const { setStartDragging } = useContext(BoardDetailViewContext);
   const { dispatchBoard } = useContext(BoardDetailViewContext);
   const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
@@ -14,7 +20,7 @@ function TaskCard({ task }: { task: Task }) {
   function handleDragStart(e: React.DragEvent<HTMLButtonElement>) {
     setStartDragging(String(task.status));
 
-    e.dataTransfer.setData("taskId", String(task.id));
+    e.dataTransfer.setData("taskId", String(task.taskId));
     /* e.dataTransfer.setData(`taskId-${task.id}`, "") */
 
     const parent = e.currentTarget.closest(
@@ -28,13 +34,13 @@ function TaskCard({ task }: { task: Task }) {
 
   function deleteTask(e: React.MouseEvent<HTMLButtonElement>) {
     e.stopPropagation();
-    dispatchBoard({ type: "REMOVE_TASK", value: task });
+    onDeleteTask(task);
   }
 
   return (
     <Card
       data-draggable-item
-      id={String(task.id)}
+      id={String(task.taskId)}
       className="flex-row items-start w-full h-full px-2 hover:cursor-pointer"
       onClick={() => {
         setToEditTask(task);

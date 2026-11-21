@@ -25,11 +25,16 @@ import { UserNameContext } from "@/context/UserNameContext";
 import { toast } from "@/components/ui/toast";
 
 type CreateTaskViewProps = {
+  boardId: string;
   onAddTask: (task: Task) => void;
   onUpdateTask: (task: Task) => void;
 };
 
-function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
+function CreateTaskView({
+  boardId,
+  onAddTask,
+  onUpdateTask,
+}: CreateTaskViewProps) {
   const { userName } = useContext(UserNameContext);
   const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
 
@@ -37,13 +42,13 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
     toEditTask ? toEditTask.title : "",
   );
   const [taskDescription, setTaskDescription] = useState<string | undefined>(
-    toEditTask ? toEditTask.description : "",
+    toEditTask?.description ?? "",
   );
   const [taskResponsibility, setTaskResponsibility] = useState<
     string | undefined
-  >(toEditTask ? toEditTask.responsibility : "");
+  >(toEditTask?.responsibility ?? "");
   const [date, setDate] = useState<Date | undefined>(
-    toEditTask ? toEditTask.deadline : undefined,
+    toEditTask?.deadline ? new Date(toEditTask.deadline) : undefined,
   );
   const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
     BoardDetailViewContext,
@@ -56,7 +61,6 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   ];
 
   const newTask: Task = {
-    id: String(Math.random()),
     status: displayCreateTaskView.column,
     title: taskTitle,
     description: taskDescription ?? "",
@@ -92,7 +96,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
 
     if (!toEditTask) return;
 
-    const updatedTask = { ...newTask, id: toEditTask.id };
+    const updatedTask = { ...newTask, taskId: toEditTask.taskId };
 
     onUpdateTask(updatedTask);
 

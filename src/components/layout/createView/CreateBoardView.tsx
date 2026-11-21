@@ -4,6 +4,8 @@ import { useFormInput } from "@/hooks/useFormInput";
 import { useState } from "react";
 import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 import { Input } from "@/components/ui/input";
+import type { BoardItem } from "@/types/BoardItem";
+import { insertBoard } from "@/lib/api";
 
 type CreateBoardViewProps = {
   setBoards: React.Dispatch<BoardsManagementAction>;
@@ -18,20 +20,26 @@ function CreateBoardView({
 
   const inputProps = useFormInput("");
 
-  function addNewBoard() {
+  async function addNewBoard() {
     if (inputProps.value === "") {
       inputProps.handleInputError("", "Bitte füge einen Board-Titel hinzu!");
       return;
     }
 
-    setBoards({
-      type: "ADD_BOARD",
-      value: { id: String(Math.random()), title: inputProps.value, tasks: [] },
-    });
+    const newBoard: BoardItem = {
+      boardId: "",
+      title: inputProps.value,
+      created_at: new Date().toISOString(),
+      tasks: [],
+    };
 
-    inputProps.setInputValue("");
+    const boardToInsert = await insertBoard(newBoard);
 
-    setDisplayCreateBoardView(false);
+    if (boardToInsert) {
+      setBoards({ type: "ADD_BOARD", value: boardToInsert });
+      inputProps.setInputValue("");
+      setDisplayCreateBoardView(false);
+    }
   }
 
   return (

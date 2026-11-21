@@ -1,6 +1,5 @@
 import { saveBoard } from "@/lib/api";
 import type { BoardItem, Task } from "@/types/BoardItem";
-import { toast } from "@/components/ui/toast";
 
 export type BoardDetailAction =
   | {
@@ -10,17 +9,21 @@ export type BoardDetailAction =
   | {
       type: "ADD_TASK" | "REMOVE_TASK" | "UPDATE_TASK";
       value: Task;
-    };
+    }
+  | { type: "SET_BOARD"; value: BoardItem | undefined };
 
 export function useBoardDetailReducer(
   prevState: BoardItem,
   action: BoardDetailAction,
 ) {
-  let updatedState: BoardItem;
+  let updatedState: BoardItem | undefined;
 
   switch (action.type) {
     case "UPDATE_BOARD_NAME": {
-      updatedState = { ...prevState, title: action.value };
+      updatedState = {
+        ...prevState,
+        title: action.value,
+      };
       break;
     }
 
@@ -29,14 +32,13 @@ export function useBoardDetailReducer(
         ...prevState,
         tasks: [action.value, ...prevState.tasks],
       };
-
       break;
     }
 
     case "REMOVE_TASK": {
       updatedState = {
         ...prevState,
-        tasks: prevState.tasks.filter((t) => t.id !== action.value.id),
+        tasks: prevState.tasks.filter((t) => t.taskId !== action.value.taskId),
       };
       break;
     }
@@ -45,9 +47,15 @@ export function useBoardDetailReducer(
       updatedState = {
         ...prevState,
         tasks: prevState.tasks.map((t) =>
-          t.id === action.value.id ? action.value : t,
+          t.taskId === action.value.taskId ? action.value : t,
         ),
       };
+      break;
+    }
+
+    case "SET_BOARD": {
+      updatedState = action.value;
+
       break;
     }
 
@@ -56,6 +64,5 @@ export function useBoardDetailReducer(
       break;
   }
 
-  saveBoard(updatedState);
   return updatedState;
 }
