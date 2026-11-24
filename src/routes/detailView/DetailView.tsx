@@ -16,6 +16,9 @@ import {
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";
 import type { BoardItem, InsertTask, Task } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
+import { Skeleton } from "@/components/ui/skeleton";
+import { SkeletonCard } from "@/components/ui/skeletonCard";
+import { CardContent, CardHeader } from "@/components/ui/card";
 
 function DetailView() {
   const { boardId } = useParams();
@@ -48,7 +51,21 @@ function DetailView() {
   }, []);
 
   if (!board && !unknownBoardId) {
-    return <p>Loading...</p>;
+    return (
+      <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
+        <div className="flex flex-col gap-6 sm:items-start">
+          <CardHeader className="flex gap-4 w-full">
+            <Skeleton className="h-7 w-8 shrink-0 rounded-md bg-background" />
+            <Skeleton className="h-7 w-34 rounded-md bg-background" />
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
+          </CardContent>
+        </div>
+      </section>
+    );
   }
 
   async function handleChangeBoardTitle() {
@@ -134,7 +151,7 @@ function DetailView() {
         setToEditTask,
       }}
     >
-      <div>
+      <>
         {unknownBoardId ? (
           <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
             <div className="flex flex-col gap-6 sm:items-start">
@@ -147,7 +164,7 @@ function DetailView() {
             </div>
           </section>
         ) : (
-          <div>
+          <>
             {displayCreateTaskView?.isVisible && (
               <CreateTaskView
                 boardId={board.boardId}
@@ -236,9 +253,9 @@ function DetailView() {
                 </div>
               </div>
             </section>
-          </div>
+          </>
         )}
-      </div>
+      </>
     </BoardDetailViewContext.Provider>
   );
 }

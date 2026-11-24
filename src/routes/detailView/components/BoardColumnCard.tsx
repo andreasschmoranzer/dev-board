@@ -76,7 +76,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className="bg-background border rounded-xl overflow-hidden sm:w-72"
+      className="bg-background border rounded-xl min-h-52 overflow-hidden sm:w-72"
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();
@@ -101,7 +101,7 @@ function BoardColumnCard({
           <Plus size="20" />
         </Button>
       </div>
-      <div className="p-2 min-h-36 flex flex-col gap-2 items-center relative">
+      <div className="p-2 flex flex-col gap-2 items-center relative">
         {displayBoardColumnContent()}
       </div>
     </div>

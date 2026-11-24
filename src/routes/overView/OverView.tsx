@@ -11,11 +11,14 @@ import {
 } from "@/lib/api";
 import type { BoardItem } from "@/types/BoardItem";
 import { toast } from "@/components/ui/toast";
+import { useOutletContext } from "react-router-dom";
 
 function OverView() {
   const [boards, setBoards] = useReducer(useBoardsManagementReducer, []);
   const [displayCreateBoardView, setDisplayCreateBoardView] =
     useState<boolean>(false);
+
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   /* Hier evtl. die Funktionen um eine Board hinzuzufügen und zu löschen definieren und über Prop Drilling weitergeben. */
 
