@@ -11,14 +11,12 @@ import {
 } from "@/lib/api";
 import type { BoardItem } from "@/types/BoardItem";
 import { toast } from "@/components/ui/toast";
-import { useOutletContext } from "react-router-dom";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function OverView() {
   const [boards, setBoards] = useReducer(useBoardsManagementReducer, []);
   const [displayCreateBoardView, setDisplayCreateBoardView] =
     useState<boolean>(false);
-
-  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   /* Hier evtl. die Funktionen um eine Board hinzuzufügen und zu löschen definieren und über Prop Drilling weitergeben. */
 
@@ -36,6 +34,10 @@ function OverView() {
   useEffect(() => {
     fetchBoards();
   }, []);
+
+  function loadingSkeleton() {
+    return <Skeleton className="w-full h-30 bg-background rounded-xl" />;
+  }
 
   async function handleAddBoard(board: BoardItem) {
     const boardToInsert = await insertBoard(board);
@@ -80,7 +82,9 @@ function OverView() {
         </Button>
       </div>
       <div className="w-[90%] max-w-96 mx-auto mt-10 grid gap-4 sm:max-w-[unset] sm:grid-cols-2 sm:mt-6 lg:grid-cols-3">
-        {boards.length === 0 ? (
+        {!boards ? (
+          loadingSkeleton()
+        ) : boards.length === 0 ? (
           <em>Es wurden noch keine Boards angelegt ...</em>
         ) : (
           boards.map((board) => (

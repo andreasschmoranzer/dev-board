@@ -25,6 +25,10 @@ export type UpdateBoard = Partial<
   Database["public"]["Tables"]["boards"]["Row"]
 >;
 
+export type SelectBoard = Database["public"]["Tables"]["boards"]["Row"] & {
+  tasks: Database["public"]["Tables"]["tasks"]["Row"][];
+};
+
 export type Task = Database["public"]["Tables"]["tasks"]["Row"] & {
   status: "ToDo" | "InProgress" | "Done";
 };

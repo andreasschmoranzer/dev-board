@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
 type BoardColumnCardProps = {
-  boardTitle: string;
+  boardTitle: "ToDo" | "InProgress" | "Done";
   tasks: Task[];
   onDeleteTask: (task: Task) => void;
   onUpdateTask: (task: Task) => void;
@@ -21,7 +21,7 @@ function BoardColumnCard({
 }: BoardColumnCardProps) {
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
   const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
-  const { board, dispatchBoard } = useContext(BoardDetailViewContext);
+  const { board } = useContext(BoardDetailViewContext);
   const { startDragging, setStartDragging } = useContext(
     BoardDetailViewContext,
   );
@@ -32,7 +32,7 @@ function BoardColumnCard({
 
   function handleDrop(event: React.DragEvent<HTMLDivElement>) {
     const taskId: string = event.dataTransfer.getData("taskId");
-    const selectedTask: Task | undefined = board.tasks.find(
+    const selectedTask: Task | undefined = board?.tasks.find(
       (task) => task.taskId === taskId,
     );
 
@@ -43,11 +43,6 @@ function BoardColumnCard({
     console.log(boardTitle);
 
     onUpdateTask({ ...selectedTask, status: boardTitle });
-
-    /* dispatchBoard({
-      type: "UPDATE_TASK",
-      value: { ...selectedTask, status: boardTitle },
-    }); */
 
     setStartDragging(false);
     setIsDraggingOver(false);

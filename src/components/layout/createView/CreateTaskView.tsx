@@ -19,36 +19,30 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { format } from "date-fns";
-import type { Task } from "@/types/BoardItem";
+import type { InsertTask, UpdateTask } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 import { UserNameContext } from "@/context/UserNameContext";
 import { toast } from "@/components/ui/toast";
 
 type CreateTaskViewProps = {
   boardId: string;
-  onAddTask: (task: Task) => void;
-  onUpdateTask: (task: Task) => void;
+  onAddTask: (task: InsertTask) => void;
+  onUpdateTask: (task: UpdateTask) => void;
 };
 
-function CreateTaskView({
-  boardId,
-  onAddTask,
-  onUpdateTask,
-}: CreateTaskViewProps) {
+function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const { userName } = useContext(UserNameContext);
   const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
 
-  const [taskTitle, setTaskTitle] = useState<string>(
-    toEditTask ? toEditTask.title : "",
-  );
-  const [taskDescription, setTaskDescription] = useState<string | undefined>(
+  const [taskTitle, setTaskTitle] = useState<string>(toEditTask?.title ?? "");
+  const [taskDescription, setTaskDescription] = useState<string | null>(
     toEditTask?.description ?? "",
   );
-  const [taskResponsibility, setTaskResponsibility] = useState<
-    string | undefined
-  >(toEditTask?.responsibility ?? "");
-  const [date, setDate] = useState<Date | undefined>(
-    toEditTask?.deadline ? new Date(toEditTask.deadline) : undefined,
+  const [taskResponsibility, setTaskResponsibility] = useState<string | null>(
+    toEditTask?.responsibility ?? "",
+  );
+  const [date, setDate] = useState<Date | null>(
+    toEditTask?.deadline ? new Date(toEditTask.deadline) : null,
   );
   const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
     BoardDetailViewContext,
@@ -60,12 +54,12 @@ function CreateTaskView({
     { label: userName, value: userName },
   ];
 
-  const newTask: Task = {
+  const newTask: InsertTask = {
     status: displayCreateTaskView.column,
     title: taskTitle,
     description: taskDescription ?? "",
     responsibility: taskResponsibility ?? "",
-    deadline: date ?? undefined,
+    deadline: date?.toISOString() ?? null,
   };
 
   function addNewTask() {
@@ -82,7 +76,7 @@ function CreateTaskView({
     setTaskTitle("");
     setTaskDescription("");
     setTaskResponsibility("");
-    setDate(undefined);
+    setDate(null);
   }
 
   function updateTask() {
@@ -103,7 +97,7 @@ function CreateTaskView({
     setTaskTitle("");
     setTaskDescription("");
     setTaskResponsibility("");
-    setDate(undefined);
+    setDate(null);
   }
 
   return (
@@ -113,7 +107,7 @@ function CreateTaskView({
           <Button
             variant="ghost"
             onClick={() => {
-              setDisplayCreateTaskView({ isVisible: false, column: "" });
+              setDisplayCreateTaskView({ isVisible: false, column: "ToDo" });
               if (toEditTask) {
                 setToEditTask(undefined);
               }
@@ -148,7 +142,7 @@ function CreateTaskView({
             <Textarea
               id="task-description"
               placeholder="Was soll erledigt werden?"
-              value={taskDescription}
+              value={taskDescription ?? ""}
               onChange={(e) => setTaskDescription(e.target.value)}
             />
           </Field>
@@ -156,7 +150,7 @@ function CreateTaskView({
             <FieldLabel htmlFor="task-description">Zugewiesen an</FieldLabel>
             <Select
               items={items}
-              defaultValue={taskResponsibility ? taskResponsibility : items[0]}
+              defaultValue={taskResponsibility ?? items[0].value}
               onValueChange={(e) => setTaskResponsibility(e)}
             >
               <SelectTrigger className="w-full">
@@ -199,9 +193,10 @@ function CreateTaskView({
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
                   mode="single"
-                  selected={date}
-                  onSelect={setDate}
-                  defaultMonth={date}
+                  selected={date ?? undefined}
+                  onSelect={(selected) => setDate(selected ?? null)}
+                  required={false}
+                  defaultMonth={date ?? undefined}
                 />
               </PopoverContent>
             </Popover>
@@ -213,7 +208,7 @@ function CreateTaskView({
             variant="primary"
             className="text-sm font-medium sm:w-32"
             onClick={() => {
-              setDisplayCreateTaskView({ isVisible: false, column: "" });
+              setDisplayCreateTaskView({ isVisible: false, column: "ToDo" });
               if (toEditTask) {
                 setToEditTask(undefined);
               }
@@ -235,17 +230,3 @@ function CreateTaskView({
 }
 
 export default CreateTaskView;
-
-/* const findDuplicate: boolean = prevState.tasks.some(
-        (task) => task.title === action.value.title,
-      );
-
-      if (findDuplicate) {
-        toast.add({
-          type: "error",
-          description:
-            "Die Task " + action.value.title + " wurde bereits hinzugefügt.",
-        });
-        updatedState = prevState;
-        break;
-      } */

@@ -11,9 +11,9 @@ type BoardCardProps = {
 function BoardCard({ board, onDeleteBoard }: BoardCardProps) {
   return (
     <Link to={`/devboards/boards/${board.boardId}`}>
-      <section className="group flex justify-between bg-background border rounded-xl p-6 text-card-foreground hover:cursor-pointer hover:shadow-lg transition-all">
+      <section className="group flex justify-between items-center bg-background border rounded-xl px-6 h-30 text-card-foreground hover:cursor-pointer hover:shadow-lg transition-all">
         <div>
-          <h3 className="font-bold text-lg group-hover:underline group-hover:underline-offset-1">
+          <h3 className="mb-1 font-bold text-lg group-hover:underline group-hover:underline-offset-1">
             {board.title}
           </h3>
           <div className="flex items-center text-chart-2 text-sm">

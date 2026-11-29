@@ -1,4 +1,3 @@
-import { saveBoard } from "@/lib/api";
 import type { BoardItem, Task } from "@/types/BoardItem";
 
 export type BoardDetailAction =
@@ -10,46 +9,56 @@ export type BoardDetailAction =
       type: "ADD_TASK" | "REMOVE_TASK" | "UPDATE_TASK";
       value: Task;
     }
-  | { type: "SET_BOARD"; value: BoardItem | undefined };
+  | { type: "SET_BOARD"; value: BoardItem };
 
 export function useBoardDetailReducer(
-  prevState: BoardItem,
+  prevState: BoardItem | undefined,
   action: BoardDetailAction,
-) {
+): BoardItem | undefined {
   let updatedState: BoardItem | undefined;
 
   switch (action.type) {
     case "UPDATE_BOARD_NAME": {
-      updatedState = {
-        ...prevState,
-        title: action.value,
-      };
+      updatedState = prevState
+        ? {
+            ...prevState,
+            title: action.value,
+          }
+        : prevState;
       break;
     }
 
     case "ADD_TASK": {
-      updatedState = {
-        ...prevState,
-        tasks: [action.value, ...prevState.tasks],
-      };
+      updatedState = prevState
+        ? {
+            ...prevState,
+            tasks: [action.value, ...prevState.tasks],
+          }
+        : prevState;
       break;
     }
 
     case "REMOVE_TASK": {
-      updatedState = {
-        ...prevState,
-        tasks: prevState.tasks.filter((t) => t.taskId !== action.value.taskId),
-      };
+      updatedState = prevState
+        ? {
+            ...prevState,
+            tasks: prevState.tasks.filter(
+              (t) => t.taskId !== action.value.taskId,
+            ),
+          }
+        : prevState;
       break;
     }
 
     case "UPDATE_TASK": {
-      updatedState = {
-        ...prevState,
-        tasks: prevState.tasks.map((t) =>
-          t.taskId === action.value.taskId ? action.value : t,
-        ),
-      };
+      updatedState = prevState
+        ? {
+            ...prevState,
+            tasks: prevState.tasks.map((t) =>
+              t.taskId === action.value.taskId ? action.value : t,
+            ),
+          }
+        : prevState;
       break;
     }
 

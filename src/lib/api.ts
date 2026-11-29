@@ -4,6 +4,7 @@ import type {
   InsertTask,
   UpdateBoard,
   UpdateTask,
+  SelectBoard,
 } from "@/types/BoardItem";
 import supabase from "./db";
 
@@ -68,11 +69,16 @@ export async function getBoardByIdFromSupabase(
     return undefined;
   }
 
-  const selectedBoard: BoardItem | undefined = data?.find(
+  const selectedBoard: SelectBoard | undefined = data?.find(
     (d) => d.boardId === id,
   );
 
-  return selectedBoard;
+  if (!selectedBoard) {
+    console.error("Selected board error:", error);
+    return undefined;
+  }
+
+  return selectedBoard as BoardItem;
 }
 
 export async function updateBoard(

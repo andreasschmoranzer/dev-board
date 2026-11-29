@@ -14,10 +14,9 @@ import {
   updateTask,
 } from "@/lib/api";
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";
-import type { BoardItem, InsertTask, Task } from "@/types/BoardItem";
+import type { InsertTask, Task, UpdateTask } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SkeletonCard } from "@/components/ui/skeletonCard";
 import { CardContent, CardHeader } from "@/components/ui/card";
 
 function DetailView() {
@@ -33,7 +32,7 @@ function DetailView() {
     isVisible: boolean;
     column: "ToDo" | "InProgress" | "Done";
   }>({ isVisible: false, column: "ToDo" });
-  const [toEditTask, setToEditTask] = useState<Task | undefined>();
+  const [toEditTask, setToEditTask] = useState<Task | undefined>(undefined);
 
   async function fetchBoard() {
     const selectedBoard = await getBoardByIdFromSupabase(boardId ?? "");
@@ -108,8 +107,12 @@ function DetailView() {
     }
   }
 
-  async function handleUpdateTask(task: Task) {
-    const taskToUpdate = await updateTask(task.taskId, { status: task.status });
+  async function handleUpdateTask(task: UpdateTask) {
+    if (!task.taskId) {
+      return;
+    }
+
+    const taskToUpdate = await updateTask(task.taskId, task);
 
     if (taskToUpdate) {
       dispatchBoard({ type: "UPDATE_TASK", value: taskToUpdate });
@@ -167,7 +170,7 @@ function DetailView() {
           <>
             {displayCreateTaskView?.isVisible && (
               <CreateTaskView
-                boardId={board.boardId}
+                boardId={board?.boardId ?? boardId ?? ""}
                 onAddTask={handleAddNewTask}
                 onUpdateTask={handleUpdateTask}
               />
@@ -192,7 +195,7 @@ function DetailView() {
                         autoFocus
                       />
                     ) : (
-                      <h1 className="font-bold">{board.title}</h1>
+                      <h1 className="font-bold">{board?.title}</h1>
                     )}
                   </div>
                   {editBoardTitleView ? (
@@ -222,7 +225,7 @@ function DetailView() {
                       variant="ghost"
                       onClick={() => {
                         setEditBoardTitleView(true);
-                        setEditBoardTitleValue(board.title);
+                        setEditBoardTitleValue(board?.title ?? "");
                       }}
                     >
                       <Pencil size="15" />
@@ -232,13 +235,15 @@ function DetailView() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <BoardColumnCard
                     boardTitle={"ToDo"}
-                    tasks={board.tasks.filter((task) => task.status === "ToDo")}
+                    tasks={(board?.tasks ?? []).filter(
+                      (task) => task.status === "ToDo",
+                    )}
                     onDeleteTask={handleDeleteTask}
                     onUpdateTask={handleUpdateTask}
                   />
                   <BoardColumnCard
                     boardTitle={"InProgress"}
-                    tasks={board.tasks.filter(
+                    tasks={(board?.tasks ?? []).filter(
                       (task) => task.status === "InProgress",
                     )}
                     onDeleteTask={handleDeleteTask}
@@ -246,7 +251,9 @@ function DetailView() {
                   />
                   <BoardColumnCard
                     boardTitle={"Done"}
-                    tasks={board.tasks.filter((task) => task.status === "Done")}
+                    tasks={(board?.tasks ?? []).filter(
+                      (task) => task.status === "Done",
+                    )}
                     onDeleteTask={handleDeleteTask}
                     onUpdateTask={handleUpdateTask}
                   />

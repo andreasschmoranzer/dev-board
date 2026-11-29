@@ -8,12 +8,15 @@ export const BoardDetailViewContext = createContext<{
     isVisible: boolean;
     column: "ToDo" | "InProgress" | "Done";
   };
-  board: BoardItem;
+  board: BoardItem | undefined;
   toEditTask: Task | undefined;
 
   setStartDragging: React.Dispatch<React.SetStateAction<string | boolean>>;
   setDisplayCreateTaskView: React.Dispatch<
-    React.SetStateAction<{ isVisible: boolean; column: string }>
+    React.SetStateAction<{
+      isVisible: boolean;
+      column: "ToDo" | "InProgress" | "Done";
+    }>
   >;
   dispatchBoard: React.ActionDispatch<[action: BoardDetailAction]>;
   setToEditTask: React.Dispatch<React.SetStateAction<Task | undefined>>;
@@ -23,12 +26,7 @@ export const BoardDetailViewContext = createContext<{
     isVisible: false,
     column: "ToDo",
   },
-  board: {
-    boardId: "",
-    created_at: "",
-    title: "",
-    tasks: [],
-  },
+  board: undefined,
   toEditTask: undefined,
   setStartDragging: () => {},
   setDisplayCreateTaskView: () => {},

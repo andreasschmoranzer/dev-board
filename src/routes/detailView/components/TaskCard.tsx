@@ -13,7 +13,6 @@ function TaskCard({
   onDeleteTask: (task: Task) => void;
 }) {
   const { setStartDragging } = useContext(BoardDetailViewContext);
-  const { dispatchBoard } = useContext(BoardDetailViewContext);
   const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
   const { setToEditTask } = useContext(BoardDetailViewContext);
 
@@ -46,7 +45,7 @@ function TaskCard({
         setToEditTask(task);
         setDisplayCreateTaskView({
           isVisible: true,
-          column: String(task.status),
+          column: task.status as "ToDo" | "InProgress" | "Done",
         });
       }}
     >
