@@ -1,6 +1,6 @@
 import { ChevronDownIcon, X } from "lucide-react";
 import { Button } from "../../ui/button";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
@@ -33,6 +33,7 @@ type CreateTaskViewProps = {
 function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const { userName } = useContext(UserNameContext);
   const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
+  const [invalidInput, setInvalidInput] = useState<boolean>(false);
 
   const [taskTitle, setTaskTitle] = useState<string>(toEditTask?.title ?? "");
   const [taskDescription, setTaskDescription] = useState<string | null>(
@@ -47,6 +48,10 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
     BoardDetailViewContext,
   );
+
+  useEffect(() => {
+    console.log(invalidInput);
+  }, [invalidInput]);
 
   const items = [
     { label: "Wähle einen Nutzer", value: null },
@@ -68,6 +73,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
         type: "error",
         description: "Bitte füge einen Titel hinzu.",
       });
+      setInvalidInput(true);
       return;
     }
 
@@ -85,6 +91,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
         type: "error",
         description: "Bitte füge einen Titel hinzu.",
       });
+      setInvalidInput(true);
       return;
     }
 
@@ -128,13 +135,25 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
         </div>
         <div className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="task-title">Task-Titel</FieldLabel>
+            <FieldLabel htmlFor="input-required">
+              Task-Titel
+              <span className="text-destructive">*</span>
+            </FieldLabel>
             <Input
-              id="task-title"
-              placeholder="Task-Titel"
+              className={`${invalidInput && "border-destructive ring-2 ring-destructive/10"} py-5 text-sm`}
+              id="input-required"
+              placeholder="Task-Titel ist erforderlich"
               value={taskTitle}
-              onChange={(e) => setTaskTitle(e.target.value)}
+              onChange={(e) => {
+                setTaskTitle(e.target.value);
+                if (e.target.value === "") {
+                  setInvalidInput(true);
+                } else {
+                  setInvalidInput(false);
+                }
+              }}
               autoFocus
+              required
             />
           </Field>
           <Field>

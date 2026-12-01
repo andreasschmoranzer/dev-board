@@ -1,9 +1,10 @@
 import { X } from "lucide-react";
 import { Button } from "../../ui/button";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import type { BoardItem } from "@/types/BoardItem";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { toast } from "@/components/ui/toast";
 
 type CreateBoardViewProps = {
   setDisplayCreateBoardView: React.Dispatch<React.SetStateAction<boolean>>;
@@ -20,6 +21,10 @@ function CreateBoardView({
   function addNewBoard() {
     if (boardTitle === "") {
       setInvalidInput(true);
+      toast.add({
+        type: "error",
+        description: "Bitte füge einen Titel hinzu.",
+      });
       return;
     }
 
@@ -56,7 +61,6 @@ function CreateBoardView({
             angelegt (ToDo, In Progress, Done).
           </p>
         </div>
-
         <Field>
           <FieldLabel htmlFor="input-required">
             Board Name
@@ -69,10 +73,13 @@ function CreateBoardView({
             value={boardTitle}
             onChange={(e) => {
               setBoardTitle(e.target.value);
-              if (e.target.value !== "") {
+              if (e.target.value === "") {
+                setInvalidInput(true);
+              } else {
                 setInvalidInput(false);
               }
             }}
+            autoFocus
             required
           />
         </Field>
