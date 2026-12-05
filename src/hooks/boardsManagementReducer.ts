@@ -1,6 +1,5 @@
 import type { BoardItem } from "@/types/BoardItem";
 import { saveBoardsToLocalStorage } from "../lib/api";
-import { toast } from "@/components/ui/toast";
 
 export type BoardsManagementAction = {
   type: "ADD_BOARD" | "UPDATE_BOARD" | "REMOVE_BOARD";

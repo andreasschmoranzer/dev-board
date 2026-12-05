@@ -6,7 +6,7 @@ export interface BoardItem {
 
 export interface Task {
   id: string;
-  status: "ToDo" | "InProgress" | "Done" | string | boolean | null;
+  status: "ToDo" | "InProgress" | "Done";
   title: string;
   description?: string;
   responsibility?: string;

@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-import { useFormInput } from "@/hooks/useFormInput";
 import { ArrowLeft, Check, Pencil, X } from "lucide-react";
 import { useReducer, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -23,6 +22,9 @@ function DetailView() {
     column: string;
   }>({ isVisible: false, column: "" });
   const selectedBoard = getBoardById(boardId ?? "");
+  const [boardName, setBoardName] = useState<string>(
+    selectedBoard?.title ?? "",
+  );
 
   if (!selectedBoard) {
     return (
@@ -45,17 +47,13 @@ function DetailView() {
   );
   const [toEditTask, setToEditTask] = useState<Task | undefined>();
 
-  const inputProps = useFormInput(selectedBoard.title);
-
   function changeBoardTitle() {
-    if (!board || inputProps.value === "") {
+    if (!board || boardName === "") {
       alert("Es fehlt der Board Title");
       return;
     }
 
-    const titleIsInBoards: boolean = checkIfBoardTitleIsInBoards(
-      inputProps.value,
-    );
+    const titleIsInBoards: boolean = checkIfBoardTitleIsInBoards(boardName);
 
     if (titleIsInBoards) {
       toast.add({
@@ -67,7 +65,7 @@ function DetailView() {
       return;
     }
 
-    dispatchBoard({ type: "UPDATE_BOARD_NAME", value: inputProps.value });
+    dispatchBoard({ type: "UPDATE_BOARD_NAME", value: boardName });
 
     toast.add({
       type: "success",
@@ -98,6 +96,17 @@ function DetailView() {
 
     setDisplayCreateTaskView({ isVisible: false, column: "" });
     setToEditTask(undefined);
+  }
+
+  function handleDeleteTask(task: Task) {
+    dispatchBoard({ type: "REMOVE_TASK", value: task });
+
+    toast.add({
+      type: "success",
+      description: "Die Task " + task.title + " wurde gelöscht.",
+    });
+
+    setDisplayCreateTaskView({ isVisible: false, column: "" });
   }
 
   return (
@@ -133,13 +142,13 @@ function DetailView() {
                 {editBoardName ? (
                   <Input
                     type="text"
-                    value={inputProps.value}
-                    onChange={inputProps.handleChangeEvent}
+                    value={boardName}
+                    onChange={(e) => setBoardName(e.target.value)}
                     className="font-bold"
                     autoFocus
                   />
                 ) : (
-                  <h1 className="font-bold">{inputProps.value}</h1>
+                  <h1 className="font-bold">{boardName}</h1>
                 )}
               </div>
               {editBoardName ? (
@@ -154,7 +163,7 @@ function DetailView() {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      inputProps.setInputValue(board.title);
+                      setBoardName(board.title);
                       setEditBoardName(false);
                     }}
                   >
@@ -191,10 +200,3 @@ function DetailView() {
 }
 
 export default DetailView;
-
-/* const location = useLocation();
-  const board = location.state as BoardItem;
-
-  console.log(board.tasks); */
-
-/* <BoardColumnCard title={"ToDo"} tasks={board.task.filter((task) => task.status === "ToDo")} */

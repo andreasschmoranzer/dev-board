@@ -231,17 +231,3 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
 }
 
 export default CreateTaskView;
-
-/* const findDuplicate: boolean = prevState.tasks.some(
-        (task) => task.title === action.value.title,
-      );
-
-      if (findDuplicate) {
-        toast.add({
-          type: "error",
-          description:
-            "Die Task " + action.value.title + " wurde bereits hinzugefügt.",
-        });
-        updatedState = prevState;
-        break;
-      } */

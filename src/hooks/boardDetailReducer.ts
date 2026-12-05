@@ -1,6 +1,5 @@
 import { saveBoard } from "@/lib/api";
 import type { BoardItem, Task } from "@/types/BoardItem";
-import { toast } from "@/components/ui/toast";
 
 export type BoardDetailAction =
   | {

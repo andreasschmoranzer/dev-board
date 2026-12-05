@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
 type BoardColumnCardProps = {
-  boardTitle: string;
+  boardTitle: "ToDo" | "InProgress" | "Done";
   tasks: Task[];
 };
 
@@ -35,7 +35,10 @@ function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
 
     dispatchBoard({
       type: "UPDATE_TASK",
-      value: { ...selectedTask, status: boardTitle },
+      value: {
+        ...selectedTask,
+        status: boardTitle,
+      },
     });
 
     setStartDragging(false);
