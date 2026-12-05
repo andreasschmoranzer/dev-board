@@ -28,6 +28,9 @@ function CreateTaskView() {
   const { userName } = useContext(UserNameContext);
   const { toEditTask, setToEditTask, handleUpdateTask, handleAddNewTask } =
     useContext(BoardDetailViewContext);
+  const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
+    BoardDetailViewContext,
+  );
 
   const [taskTitle, setTaskTitle] = useState<string>(
     toEditTask ? toEditTask.title : "",
@@ -41,9 +44,8 @@ function CreateTaskView() {
   const [date, setDate] = useState<Date | undefined>(
     toEditTask ? toEditTask.deadline : undefined,
   );
-  const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
-    BoardDetailViewContext,
-  );
+
+  const [invalidInput, setInvalidInput] = useState<boolean>(false);
 
   const items = [
     { label: "Wähle einen Nutzer", value: null },
@@ -66,6 +68,7 @@ function CreateTaskView() {
         type: "error",
         description: "Bitte füge einen Titel hinzu.",
       });
+      setInvalidInput(true);
       return;
     }
 
@@ -83,6 +86,7 @@ function CreateTaskView() {
         type: "error",
         description: "Bitte füge einen Titel hinzu.",
       });
+      setInvalidInput(true);
       return;
     }
 
@@ -126,13 +130,25 @@ function CreateTaskView() {
         </div>
         <div className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="task-title">Task-Titel</FieldLabel>
+            <FieldLabel htmlFor="input-required">
+              Task-Titel
+              <span className="text-destructive">*</span>
+            </FieldLabel>
             <Input
-              id="task-title"
-              placeholder="Task-Titel"
+              className={`${invalidInput && "border-destructive ring-2 ring-destructive/10"} py-5 text-sm`}
+              id="input-required"
+              placeholder="Task-Titel ist erforderlich"
               value={taskTitle}
-              onChange={(e) => setTaskTitle(e.target.value)}
+              onChange={(e) => {
+                setTaskTitle(e.target.value);
+                if (e.target.value === "") {
+                  setInvalidInput(true);
+                } else {
+                  setInvalidInput(false);
+                }
+              }}
               autoFocus
+              required
             />
           </Field>
           <Field>
