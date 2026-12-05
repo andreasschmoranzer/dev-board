@@ -23,12 +23,12 @@ function BoardCard({ board, setBoards }: BoardCardProps) {
 
   return (
     <Link to={`/devboards/boards/${board.id}`}>
-      <section className="group flex justify-between border border-chart-5 rounded-lg p-8 hover:cursor-pointer hover:shadow-lg transition-all">
+      <section className="group bg-background flex justify-between border rounded-lg p-8 hover:cursor-pointer hover:shadow-lg transition-all">
         <div>
           <h3 className="font-bold text-lg group-hover:underline group-hover:underline-offset-1">
             {board.title}
           </h3>
-          <div className="flex items-center text-chart-2 text-sm">
+          <div className="flex items-center text-primary font-bold text-sm">
             <p>3 Spalten</p>
             <Dot />
             <p>{board.tasks.length} Tasks</p>

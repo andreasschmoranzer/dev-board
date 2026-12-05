@@ -40,8 +40,8 @@ function CreateBoardView({
   }
 
   return (
-    <div className=" bg-secondary/70 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
-      <div className="border border-border bg-secondary p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
+    <div className=" bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+      <div className="border border-border bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
         <div className="text-right">
           <Button
             variant="ghost"
