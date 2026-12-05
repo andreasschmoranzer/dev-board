@@ -1,6 +1,6 @@
 import { ChevronDownIcon, X } from "lucide-react";
 import { Button } from "../../ui/button";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
