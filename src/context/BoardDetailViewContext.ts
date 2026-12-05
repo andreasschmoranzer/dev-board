@@ -14,6 +14,10 @@ export const BoardDetailViewContext = createContext<{
   >;
   dispatchBoard: React.ActionDispatch<[action: BoardDetailAction]>;
   setToEditTask: React.Dispatch<React.SetStateAction<Task | undefined>>;
+
+  handleAddNewTask: (task: Task) => void;
+  handleUpdateTask: (task: Task) => void;
+  handleDeleteTask: (task: Task) => void;
 }>({
   startDragging: false,
   displayCreateTaskView: { isVisible: false, column: "" },
@@ -23,7 +27,7 @@ export const BoardDetailViewContext = createContext<{
     tasks: [
       {
         id: "",
-        status: "",
+        status: "ToDo",
         title: "",
       },
     ],
@@ -33,4 +37,8 @@ export const BoardDetailViewContext = createContext<{
   setDisplayCreateTaskView: () => {},
   dispatchBoard: () => {},
   setToEditTask: () => {},
+
+  handleAddNewTask: () => {},
+  handleUpdateTask: () => {},
+  handleDeleteTask: () => {},
 });

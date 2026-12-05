@@ -9,9 +9,14 @@ import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 type BoardColumnCardProps = {
   boardTitle: "ToDo" | "InProgress" | "Done";
   tasks: Task[];
+  onDeleteTask?: (taskId: string) => void;
 };
 
-function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
+function BoardColumnCard({
+  boardTitle,
+  tasks,
+  onDeleteTask,
+}: BoardColumnCardProps) {
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
   const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
   const { board, dispatchBoard } = useContext(BoardDetailViewContext);
@@ -20,7 +25,7 @@ function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
   );
 
   const taskContent = tasks.map((task) => (
-    <TaskCard key={task.id} task={task} />
+    <TaskCard key={task.id} task={task} onDeleteTask={onDeleteTask} />
   ));
 
   function handleDrop(event: React.DragEvent<HTMLDivElement>) {

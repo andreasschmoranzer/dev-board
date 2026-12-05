@@ -24,14 +24,10 @@ import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 import { UserNameContext } from "@/context/UserNameContext";
 import { toast } from "@/components/ui/toast";
 
-type CreateTaskViewProps = {
-  onAddTask: (task: Task) => void;
-  onUpdateTask: (task: Task) => void;
-};
-
-function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
+function CreateTaskView() {
   const { userName } = useContext(UserNameContext);
-  const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
+  const { toEditTask, setToEditTask, handleUpdateTask, handleAddNewTask } =
+    useContext(BoardDetailViewContext);
 
   const [taskTitle, setTaskTitle] = useState<string>(
     toEditTask ? toEditTask.title : "",
@@ -57,7 +53,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
 
   const newTask: Task = {
     id: String(Math.random()),
-    status: displayCreateTaskView.column,
+    status: displayCreateTaskView.column as "ToDo" | "InProgress" | "Done",
     title: taskTitle,
     description: taskDescription ?? "",
     responsibility: taskResponsibility ?? "",
@@ -73,7 +69,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
       return;
     }
 
-    onAddTask(newTask);
+    handleAddNewTask(newTask);
 
     setTaskTitle("");
     setTaskDescription("");
@@ -94,7 +90,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
 
     const updatedTask = { ...newTask, id: toEditTask.id };
 
-    onUpdateTask(updatedTask);
+    handleUpdateTask(updatedTask);
 
     setTaskTitle("");
     setTaskDescription("");

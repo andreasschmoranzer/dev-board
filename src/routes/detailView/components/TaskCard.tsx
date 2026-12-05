@@ -6,10 +6,12 @@ import { useContext } from "react";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
 function TaskCard({ task }: { task: Task }) {
-  const { setStartDragging } = useContext(BoardDetailViewContext);
-  const { dispatchBoard } = useContext(BoardDetailViewContext);
-  const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
-  const { setToEditTask } = useContext(BoardDetailViewContext);
+  const {
+    setStartDragging,
+    setDisplayCreateTaskView,
+    setToEditTask,
+    handleDeleteTask,
+  } = useContext(BoardDetailViewContext);
 
   function handleDragStart(e: React.DragEvent<HTMLButtonElement>) {
     setStartDragging(String(task.status));
@@ -28,7 +30,7 @@ function TaskCard({ task }: { task: Task }) {
 
   function deleteTask(e: React.MouseEvent<HTMLButtonElement>) {
     e.stopPropagation();
-    dispatchBoard({ type: "REMOVE_TASK", value: task });
+    handleDeleteTask(task);
   }
 
   return (

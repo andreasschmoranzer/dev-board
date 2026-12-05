@@ -121,15 +121,14 @@ function DetailView() {
         setDisplayCreateTaskView,
         dispatchBoard,
         setToEditTask,
+
+        handleAddNewTask,
+        handleUpdateTask,
+        handleDeleteTask,
       }}
     >
       <div>
-        {displayCreateTaskView?.isVisible && (
-          <CreateTaskView
-            onAddTask={handleAddNewTask}
-            onUpdateTask={handleUpdateTask}
-          />
-        )}
+        {displayCreateTaskView?.isVisible && <CreateTaskView />}
         <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
           <div className="flex flex-col gap-6 sm:items-start">
             <div className="flex items-center gap-4">
