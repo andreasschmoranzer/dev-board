@@ -20,11 +20,11 @@ function CreateBoardView({
 
   function addNewBoard() {
     if (boardTitle === "") {
-      setInvalidInput(true);
       toast.add({
         type: "error",
         description: "Bitte füge einen Titel hinzu.",
       });
+      setInvalidInput(true);
       return;
     }
 
@@ -69,7 +69,7 @@ function CreateBoardView({
           <Input
             className={`${invalidInput && "border-destructive ring-2 ring-destructive/10"} py-5 text-sm`}
             id="input-required"
-            placeholder="Dieses Feld ist erforderlich"
+            placeholder="Board Name ist erforderlich"
             value={boardTitle}
             onChange={(e) => {
               setBoardTitle(e.target.value);
