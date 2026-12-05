@@ -4,6 +4,8 @@ import { useFormInput } from "@/hooks/useFormInput";
 import { useState } from "react";
 import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 import { Input } from "@/components/ui/input";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { toast } from "@/components/ui/toast";
 
 type CreateBoardViewProps = {
   setBoards: React.Dispatch<BoardsManagementAction>;
@@ -14,22 +16,25 @@ function CreateBoardView({
   setBoards,
   setDisplayCreateBoardView,
 }: CreateBoardViewProps) {
-  const [displayInputLabel, setDisplayInputLabel] = useState<boolean>(true);
-
-  const inputProps = useFormInput("");
+  const [boardTitle, setBoardTitle] = useState<string>("");
+  const [invalidInput, setInvalidInput] = useState<boolean>(false);
 
   function addNewBoard() {
-    if (inputProps.value === "") {
-      inputProps.handleInputError("", "Bitte füge einen Board-Titel hinzu!");
+    if (boardTitle === "") {
+      toast.add({
+        type: "error",
+        description: "Bitte füge einen Titel hinzu.",
+      });
+      setInvalidInput(true);
       return;
     }
 
     setBoards({
       type: "ADD_BOARD",
-      value: { id: String(Math.random()), title: inputProps.value, tasks: [] },
+      value: { id: String(Math.random()), title: boardTitle, tasks: [] },
     });
 
-    inputProps.setInputValue("");
+    setBoardTitle("");
 
     setDisplayCreateBoardView(false);
   }
@@ -54,34 +59,28 @@ function CreateBoardView({
             angelegt (ToDo, In Progress, Done).
           </p>
         </div>
-        <div className="relative">
+        <Field>
+          <FieldLabel htmlFor="input-required">
+            Board Name
+            <span className="text-destructive">*</span>
+          </FieldLabel>
           <Input
-            id="board-name"
-            value={inputProps.value}
-            onChange={inputProps.handleChangeEvent}
-            onFocus={() => setDisplayInputLabel(false)}
-            onBlur={() => {
-              if (inputProps.value === "") {
-                setDisplayInputLabel(true);
+            className={`${invalidInput && "border-destructive ring-2 ring-destructive/10"} py-5 text-sm`}
+            id="input-required"
+            placeholder="Board Name ist erforderlich"
+            value={boardTitle}
+            onChange={(e) => {
+              setBoardTitle(e.target.value);
+              if (e.target.value === "") {
+                setInvalidInput(true);
+              } else {
+                setInvalidInput(false);
               }
             }}
-            className={`${inputProps.inputError && "bg-red-300 border-none"} py-5 text-sm`}
+            autoFocus
+            required
           />
-          {inputProps.inputError ? (
-            <span
-              className={`${!displayInputLabel && "hidden"} text-red-700 text-xs absolute top-1/2 -translate-y-1/2 left-2`}
-            >
-              {inputProps.errorMessage}
-            </span>
-          ) : (
-            <label
-              htmlFor="board-name"
-              className={`${!displayInputLabel && "hidden"} absolute top-1/2 -translate-y-1/2 left-2 text-xs`}
-            >
-              Board-Name
-            </label>
-          )}
-        </div>
+        </Field>
         <div className="flex flex-col gap-1 sm:flex-row sm:justify-end">
           <Button
             size="lg"
