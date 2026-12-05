@@ -49,10 +49,6 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
     BoardDetailViewContext,
   );
 
-  useEffect(() => {
-    console.log(invalidInput);
-  }, [invalidInput]);
-
   const items = [
     { label: "Wähle einen Nutzer", value: null },
     { label: "Keine Zuweisung", value: "niemand" },
