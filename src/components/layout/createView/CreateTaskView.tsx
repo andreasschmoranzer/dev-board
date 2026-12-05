@@ -23,14 +23,19 @@ import type { Task } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 import { UserNameContext } from "@/context/UserNameContext";
 import { toast } from "@/components/ui/toast";
+import { useOutletContext } from "react-router-dom";
 
 function CreateTaskView() {
   const { userName } = useContext(UserNameContext);
-  const { toEditTask, setToEditTask, handleUpdateTask, handleAddNewTask } =
-    useContext(BoardDetailViewContext);
-  const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
-    BoardDetailViewContext,
-  );
+  const {
+    toEditTask,
+    setToEditTask,
+    handleUpdateTask,
+    handleAddNewTask,
+    displayCreateTaskView,
+    setDisplayCreateTaskView,
+  } = useContext(BoardDetailViewContext);
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   const [taskTitle, setTaskTitle] = useState<string>(
     toEditTask ? toEditTask.title : "",
@@ -104,7 +109,9 @@ function CreateTaskView() {
 
   return (
     <div className="bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
-      <div className="border border-border bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
+      <div
+        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+      >
         <div className="text-right">
           <Button
             variant="ghost"

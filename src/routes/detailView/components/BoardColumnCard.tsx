@@ -5,27 +5,26 @@ import { useContext, useState } from "react";
 import type { Task } from "@/types/BoardItem";
 import { Card } from "@/components/ui/card";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
+import { useOutletContext } from "react-router-dom";
 
 type BoardColumnCardProps = {
   boardTitle: "ToDo" | "InProgress" | "Done";
   tasks: Task[];
-  onDeleteTask?: (taskId: string) => void;
 };
 
-function BoardColumnCard({
-  boardTitle,
-  tasks,
-  onDeleteTask,
-}: BoardColumnCardProps) {
+function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
-  const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
-  const { board, dispatchBoard } = useContext(BoardDetailViewContext);
-  const { startDragging, setStartDragging } = useContext(
-    BoardDetailViewContext,
-  );
+  const {
+    setDisplayCreateTaskView,
+    board,
+    dispatchBoard,
+    startDragging,
+    setStartDragging,
+  } = useContext(BoardDetailViewContext);
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   const taskContent = tasks.map((task) => (
-    <TaskCard key={task.id} task={task} onDeleteTask={onDeleteTask} />
+    <TaskCard key={task.id} task={task} />
   ));
 
   function handleDrop(event: React.DragEvent<HTMLDivElement>) {
@@ -73,7 +72,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className="bg-background border rounded-lg overflow-hidden sm:w-72"
+      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg overflow-hidden sm:w-72`}
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();

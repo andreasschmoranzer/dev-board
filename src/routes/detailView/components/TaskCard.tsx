@@ -1,4 +1,10 @@
-import { Calendar, GripVertical, Trash, UserRoundCog } from "lucide-react";
+import {
+  Calendar,
+  GripVertical,
+  ListSortDescending,
+  Trash,
+  UserRoundCog,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Task } from "@/types/BoardItem";
@@ -56,7 +62,7 @@ function TaskCard({ task }: { task: Task }) {
       </Button>
       <div className="flex-1 pt-1 flex flex-col h-full justify-between">
         <h2 className="font-bold text-sm">{task.title}</h2>
-        <p>{task.description}</p>
+        {task.description && <ListSortDescending />}
         <span className="flex items-center gap-2">
           <UserRoundCog size="15" />
           {task.responsibility}
@@ -76,5 +82,3 @@ function TaskCard({ task }: { task: Task }) {
 }
 
 export default TaskCard;
-
-/* {task.deadline ? task.deadline.toLocaleDateString("de-De") : ""} */

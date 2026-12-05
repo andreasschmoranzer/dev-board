@@ -6,6 +6,7 @@ import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { toast } from "@/components/ui/toast";
+import { useOutletContext } from "react-router-dom";
 
 type CreateBoardViewProps = {
   setBoards: React.Dispatch<BoardsManagementAction>;
@@ -18,6 +19,7 @@ function CreateBoardView({
 }: CreateBoardViewProps) {
   const [boardTitle, setBoardTitle] = useState<string>("");
   const [invalidInput, setInvalidInput] = useState<boolean>(false);
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   function addNewBoard() {
     if (boardTitle === "") {
@@ -41,7 +43,9 @@ function CreateBoardView({
 
   return (
     <div className=" bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
-      <div className="border border-border bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
+      <div
+        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+      >
         <div className="text-right">
           <Button
             variant="ghost"
