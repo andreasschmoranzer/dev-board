@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import type { Task } from "@/types/BoardItem";
 import { Card } from "@/components/ui/card";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
+import { useOutletContext } from "react-router-dom";
 
 type BoardColumnCardProps = {
   boardTitle: "ToDo" | "InProgress" | "Done";
@@ -20,11 +21,9 @@ function BoardColumnCard({
   onUpdateTask,
 }: BoardColumnCardProps) {
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
-  const { setDisplayCreateTaskView } = useContext(BoardDetailViewContext);
-  const { board } = useContext(BoardDetailViewContext);
-  const { startDragging, setStartDragging } = useContext(
-    BoardDetailViewContext,
-  );
+  const { setDisplayCreateTaskView, board, startDragging, setStartDragging } =
+    useContext(BoardDetailViewContext);
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   const taskContent = tasks.map((task) => (
     <TaskCard key={task.taskId} task={task} onDeleteTask={onDeleteTask} />
@@ -71,7 +70,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className="bg-background border rounded-xl min-h-52 overflow-hidden sm:w-72"
+      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg overflow-hidden sm:w-72 hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 ease-in-out`}
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();
