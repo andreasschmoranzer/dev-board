@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
 import { ArrowLeft, Check, Pencil, X } from "lucide-react";
 import { useReducer, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -11,8 +10,6 @@ import { checkIfBoardTitleIsInBoards, getBoardById } from "@/lib/api";
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";
 import type { Task } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
-import { CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 
 function DetailView() {
   const { boardId } = useParams();
