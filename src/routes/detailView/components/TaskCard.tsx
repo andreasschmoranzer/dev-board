@@ -43,7 +43,7 @@ function TaskCard({ task }: { task: Task }) {
     <Card
       data-draggable-item
       id={String(task.id)}
-      className="flex-row items-start w-full h-full px-2 hover:cursor-pointer"
+      className="flex-row items-start w-full h-full pl-1 pr-3 hover:cursor-pointer"
       onClick={() => {
         setToEditTask(task);
         setDisplayCreateTaskView({
@@ -60,18 +60,30 @@ function TaskCard({ task }: { task: Task }) {
       >
         <GripVertical />
       </Button>
-      <div className="flex-1 pt-1 flex flex-col h-full justify-between">
-        <h2 className="font-bold text-sm">{task.title}</h2>
-        {task.description && <ListSortDescending />}
+      <div className="flex-1 min-w-0 pt-1 flex flex-col gap-1.5 h-full justify-between">
+        <h2 className="block w-2/3 truncate font-bold text-sm">{task.title}</h2>
+        {task.description && (
+          <Button className="w-fit" size="sm">
+            <ListSortDescending size="15" className="text-background" />
+          </Button>
+        )}
         <span className="flex items-center gap-2">
-          <UserRoundCog size="15" />
-          {task.responsibility}
+          {task.responsibility && (
+            <>
+              <UserRoundCog size="15" />
+              {task.responsibility}
+            </>
+          )}
         </span>
         <span className="flex items-center gap-2">
-          <Calendar size="15" />
-          {task.deadline
-            ? new Date(task.deadline).toLocaleDateString("de-DE")
-            : ""}
+          {task.deadline ? (
+            <>
+              <Calendar size="15" />
+              {new Date(task.deadline).toLocaleDateString("de-DE")}
+            </>
+          ) : (
+            ""
+          )}
         </span>
       </div>
       <Button variant="outline" onClick={(e) => deleteTask(e)}>
@@ -82,3 +94,5 @@ function TaskCard({ task }: { task: Task }) {
 }
 
 export default TaskCard;
+
+/* new Date(task.deadline).toLocaleDateString("de-DE"); */

@@ -174,7 +174,7 @@ function CreateTaskView() {
               defaultValue={taskResponsibility ? taskResponsibility : items[0]}
               onValueChange={(e) => setTaskResponsibility(e)}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full border py-5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -200,12 +200,12 @@ function CreateTaskView() {
                   <Button
                     variant={"outline"}
                     data-empty={!date}
-                    className="w-53 justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                    className="w-53 justify-between text-left font-normal data-[empty=true]:text-muted-foreground rounded-md py-5 border border-input"
                   >
                     {date ? (
                       format(date, "dd.MM.yyyy")
                     ) : (
-                      <span>Pick a date</span>
+                      <span>Wähle ein Datum</span>
                     )}
                     <ChevronDownIcon data-icon="inline-end" />
                   </Button>
