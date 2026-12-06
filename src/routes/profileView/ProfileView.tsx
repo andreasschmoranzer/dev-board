@@ -10,17 +10,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { UserNameContext } from "@/context/UserNameContext";
-import { useFormInput } from "@/hooks/useFormInput";
 import { saveUserNameToLocalStorage } from "@/lib/api";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 
 function ProfileView() {
   const { setUserName } = useContext(UserNameContext);
-
-  const inputProps = useFormInput("");
+  const [inputValue, setInputValue] = useState<string>("");
 
   function updateUserName() {
-    const updatedUserName: string = inputProps.value;
+    const updatedUserName: string = inputValue;
 
     if (updatedUserName === "") {
       alert("Bitte füge einen Benutzernamen hinzu!");
@@ -28,6 +26,7 @@ function ProfileView() {
     }
 
     setUserName(updatedUserName);
+
     saveUserNameToLocalStorage(updatedUserName);
   }
 
@@ -46,9 +45,9 @@ function ProfileView() {
             <div className="grid gap-2">
               <Label>Gib deinen Benutzernamen ein:</Label>
               <Input
-                value={inputProps.value}
-                onChange={inputProps.handleChangeEvent}
-                placeholder="Dein Name"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder={"Benutzername"}
                 autoFocus
               />
             </div>

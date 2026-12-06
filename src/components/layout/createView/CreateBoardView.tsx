@@ -1,6 +1,5 @@
 import { X } from "lucide-react";
 import { Button } from "../../ui/button";
-import { useFormInput } from "@/hooks/useFormInput";
 import { useState } from "react";
 import type { BoardsManagementAction } from "@/hooks/boardsManagementReducer";
 import { Input } from "@/components/ui/input";

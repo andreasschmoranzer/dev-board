@@ -171,8 +171,8 @@ function CreateTaskView() {
             <FieldLabel htmlFor="task-description">Zugewiesen an</FieldLabel>
             <Select
               items={items}
-              defaultValue={taskResponsibility ? taskResponsibility : items[0]}
-              onValueChange={(e) => setTaskResponsibility(e)}
+              defaultValue={taskResponsibility || null}
+              onValueChange={(value) => setTaskResponsibility(value ?? "")}
             >
               <SelectTrigger className="w-full border py-5">
                 <SelectValue />
