@@ -1,4 +1,10 @@
-import { Calendar, GripVertical, Trash, UserRoundCog } from "lucide-react";
+import {
+  Calendar,
+  GripVertical,
+  ListSortDescending,
+  Trash,
+  UserRoundCog,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Task } from "@/types/BoardItem";
@@ -57,18 +63,26 @@ function TaskCard({
       >
         <GripVertical />
       </Button>
-      <div className="flex-1 pt-1 flex flex-col h-full justify-between">
-        <h2 className="font-bold text-sm">{task.title}</h2>
-        <p>{task.description}</p>
+      <div className="flex-1 min-w-0 pt-1 flex flex-col gap-1.5 h-full justify-between">
+        <h2 className="block w-2/3 truncate font-bold text-sm">{task.title}</h2>
+        {task.description && (
+          <Button className="w-fit" size="sm">
+            <ListSortDescending size="15" className="text-background" />
+          </Button>
+        )}
         <span className="flex items-center gap-2">
           <UserRoundCog size="15" />
           {task.responsibility}
         </span>
         <span className="flex items-center gap-2">
-          <Calendar size="15" />
-          {task.deadline
-            ? new Date(task.deadline).toLocaleDateString("de-DE")
-            : ""}
+          {task.deadline ? (
+            <>
+              <Calendar size="15" />
+              {new Date(task.deadline).toLocaleDateString("de-DE")}
+            </>
+          ) : (
+            ""
+          )}
         </span>
       </div>
       <Button variant="outline" onClick={(e) => deleteTask(e)}>
@@ -79,5 +93,3 @@ function TaskCard({
 }
 
 export default TaskCard;
-
-/* {task.deadline ? task.deadline.toLocaleDateString("de-De") : ""} */
