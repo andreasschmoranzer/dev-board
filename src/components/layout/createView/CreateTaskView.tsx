@@ -23,6 +23,7 @@ import type { InsertTask, UpdateTask } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 import { UserNameContext } from "@/context/UserNameContext";
 import { toast } from "@/components/ui/toast";
+import { useOutletContext } from "react-router-dom";
 
 type CreateTaskViewProps = {
   boardId: string;
@@ -34,6 +35,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const { userName } = useContext(UserNameContext);
   const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
   const [invalidInput, setInvalidInput] = useState<boolean>(false);
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   const [taskTitle, setTaskTitle] = useState<string>(toEditTask?.title ?? "");
   const [taskDescription, setTaskDescription] = useState<string | null>(
@@ -104,8 +106,10 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   }
 
   return (
-    <div className="bg-background/70 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
-      <div className="border border-border bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl ">
+    <div className="bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+      <div
+        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+      >
         <div className="text-right">
           <Button
             variant="ghost"
@@ -162,13 +166,13 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="task-description">Zugewiesen an</FieldLabel>
+            <FieldLabel htmlFor="task-responsibility">Zugewiesen an</FieldLabel>
             <Select
               items={items}
               defaultValue={taskResponsibility ?? items[0].value}
               onValueChange={(e) => setTaskResponsibility(e)}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full border py-5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -187,14 +191,14 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="task-responsibility">Deadline</FieldLabel>
+            <FieldLabel htmlFor="task-deadline">Deadline</FieldLabel>
             <Popover>
               <PopoverTrigger
                 render={
                   <Button
                     variant={"outline"}
                     data-empty={!date}
-                    className="w-53 justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                    className="w-53 justify-between text-left font-normal data-[empty=true]:text-muted-foreground rounded-md py-5 border border-input"
                   >
                     {date ? (
                       format(date, "dd.MM.yyyy")

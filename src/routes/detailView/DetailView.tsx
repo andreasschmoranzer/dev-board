@@ -54,13 +54,13 @@ function DetailView() {
       <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
         <div className="flex flex-col gap-6 sm:items-start">
           <CardHeader className="flex gap-4 w-full">
-            <Skeleton className="h-7 w-8 shrink-0 rounded-md bg-background" />
-            <Skeleton className="h-7 w-34 rounded-md bg-background" />
+            <Skeleton className="h-7 w-8 shrink-0 rounded-md bg-background " />
+            <Skeleton className="h-7 w-34 rounded-md bg-background " />
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
-            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
-            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72" />
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72 " />
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72 " />
+            <Skeleton className="w-full h-52 bg-background rounded-md sm:w-72 " />
           </CardContent>
         </div>
       </section>
