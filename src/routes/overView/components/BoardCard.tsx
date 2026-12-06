@@ -1,6 +1,6 @@
 import { Dot, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import type { BoardItem } from "@/types/BoardItem";
 
 type BoardCardProps = {
@@ -9,9 +9,13 @@ type BoardCardProps = {
 };
 
 function BoardCard({ board, onDeleteBoard }: BoardCardProps) {
+  const { isDark } = useOutletContext<{ isDark: boolean }>();
+
   return (
     <Link to={`/devboards/boards/${board.boardId}`}>
-      <section className="group flex justify-between items-center bg-background border rounded-xl px-6 h-30 text-card-foreground hover:cursor-pointer hover:shadow-lg transition-all">
+      <section
+        className={`${isDark && "border-primary/30"} group bg-background flex justify-between border rounded-lg p-8 hover:cursor-pointer hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 ease-in-out`}
+      >
         <div>
           <h3 className="mb-1 font-bold text-lg group-hover:underline group-hover:underline-offset-1">
             {board.title}
