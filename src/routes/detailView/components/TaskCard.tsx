@@ -43,7 +43,7 @@ function TaskCard({ task }: { task: Task }) {
     <Card
       data-draggable-item
       id={String(task.id)}
-      className="flex-row items-start w-full h-full pl-1 pr-3 hover:cursor-pointer"
+      className="flex-row items-start w-full shrink-0 pl-1 pr-3 hover:cursor-pointer"
       onClick={() => {
         setToEditTask(task);
         setDisplayCreateTaskView({
@@ -60,8 +60,8 @@ function TaskCard({ task }: { task: Task }) {
       >
         <GripVertical />
       </Button>
-      <div className="flex-1 min-w-0 pt-1 flex flex-col gap-1.5 h-full justify-between">
-        <h2 className="block w-2/3 truncate font-bold text-sm">{task.title}</h2>
+      <div className="flex-1 w-32 pt-1 flex flex-col gap-1.5 h-full justify-between">
+        <h2 className="block truncate font-bold text-sm">{task.title}</h2>
         {task.description && (
           <Button className="w-fit" size="sm">
             <ListSortDescending size="15" className="text-background" />

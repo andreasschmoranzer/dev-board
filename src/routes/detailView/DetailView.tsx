@@ -126,9 +126,9 @@ function DetailView() {
         handleDeleteTask,
       }}
     >
-      <div>
+      <>
         {displayCreateTaskView?.isVisible && <CreateTaskView />}
-        <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
+        <section className="w-[90%] max-w-96 mx-auto my-6 sm:max-w-[unset]">
           <div className="flex flex-col gap-6 sm:items-start">
             <div className="flex items-center gap-4">
               <Link to={"/devboards/"} className="hover:cursor-pointer">
@@ -174,7 +174,7 @@ function DetailView() {
                 </Button>
               )}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="w-full grid gap-4 sm:grid-cols-2 sm:max-w-200 lg:grid-cols-3 lg:max-w-300">
               <BoardColumnCard
                 boardTitle={"ToDo"}
                 tasks={board.tasks.filter((task) => task.status === "ToDo")}
@@ -192,7 +192,7 @@ function DetailView() {
             </div>
           </div>
         </section>
-      </div>
+      </>
     </BoardDetailViewContext.Provider>
   );
 }
