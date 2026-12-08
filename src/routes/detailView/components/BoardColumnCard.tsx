@@ -70,7 +70,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg overflow-hidden sm:w-72 hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 ease-in-out`}
+      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 ease-in-out`}
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();
@@ -95,7 +95,7 @@ function BoardColumnCard({
           <Plus size="20" />
         </Button>
       </div>
-      <div className="p-2 flex flex-col gap-2 items-center relative min-h-40">
+      <div className="p-2 h-56 flex flex-col gap-2 items-center relative overflow-y-auto scrollbar-none lg:h-96">
         {displayBoardColumnContent()}
       </div>
     </div>

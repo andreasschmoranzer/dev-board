@@ -232,7 +232,7 @@ function DetailView() {
                     </Button>
                   )}
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="w-full grid gap-4 sm:grid-cols-2 sm:max-w-200 lg:grid-cols-3 lg:max-w-300">
                   <BoardColumnCard
                     boardTitle={"ToDo"}
                     tasks={(board?.tasks ?? []).filter(
