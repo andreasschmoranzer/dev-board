@@ -11,7 +11,7 @@ import Layout from "./components/layout/Layout";
 import { UserNameProvider } from "./context/UserNameProvider";
 
 const router = createBrowserRouter([
-  { path: "/", element: <Navigate to="/devboards" replace /> },
+  { path: "/dev-board/", element: <Navigate to="/devboards" replace /> },
   {
     path: "/devboards",
     element: <Layout />,
