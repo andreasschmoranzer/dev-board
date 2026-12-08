@@ -15,7 +15,7 @@ function Header({ isDark }: { isDark: boolean }) {
       `}
     >
       <div className=" w-[90%] max-w-96 mx-auto flex justify-between items-center h-16 sm:max-w-[unset]">
-        <Link to={"boards"} className="flex gap-2 items-center ">
+        <Link to={"/dev-board/"} className="flex gap-2 items-center ">
           <LayoutDashboard className="text-primary size-5 lg:size-7" />
           <h1 className="font-bold text-lg text-foreground ">Kanban-Board</h1>
         </Link>

@@ -29,7 +29,7 @@ function DetailView() {
     return (
       <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
         <div className="flex flex-col gap-6 sm:items-start">
-          <Link to={"/devboards/"} className="hover:cursor-pointer">
+          <Link to={"/dev-board/"} className="hover:cursor-pointer">
             <Button>
               <ArrowLeft size="20" />
             </Button>
@@ -131,7 +131,7 @@ function DetailView() {
         <section className="w-[90%] max-w-96 mx-auto my-6 sm:max-w-[unset]">
           <div className="flex flex-col gap-6 sm:items-start">
             <div className="flex items-center gap-4">
-              <Link to={"/devboards/"} className="hover:cursor-pointer">
+              <Link to={"/dev-board/"} className="hover:cursor-pointer">
                 <Button>
                   <ArrowLeft size="20" />
                 </Button>
