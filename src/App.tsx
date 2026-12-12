@@ -1,8 +1,4 @@
-import {
-  createBrowserRouter,
-  Navigate,
-  RouterProvider,
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ErrorPage from "./routes/error/ErrorPage";
 import OverView from "./routes/overView/OverView";
 import ProfileView from "./routes/profileView/ProfileView";
@@ -11,26 +7,16 @@ import Layout from "./components/layout/Layout";
 import { UserNameProvider } from "./context/UserNameProvider";
 
 const router = createBrowserRouter([
-  { path: "/", element: <Navigate to="/devboards" replace /> },
   {
-    path: "/devboards",
+    path: "/dev-board",
     element: <Layout />,
     errorElement: <ErrorPage />,
     children: [
       {
         index: true,
-        element: <Navigate to="boards" replace />,
+        element: <OverView />,
       },
-      {
-        path: "boards",
-        children: [
-          {
-            index: true,
-            element: <OverView />,
-          },
-          { path: ":boardId", element: <DetailView /> },
-        ],
-      },
+      { path: ":boardId", element: <DetailView /> },
       { path: "profile", element: <ProfileView /> },
     ],
   },
