@@ -52,9 +52,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const [date, setDate] = useState<Date | null>(
     toEditTask?.deadline ? new Date(toEditTask.deadline) : null,
   );
-  const [column, setColumn] = useState<string>(
-    toEditTask?.status ?? displayCreateTaskView.column,
-  );
+  const [column, setColumn] = useState<string>(displayCreateTaskView.column);
 
   const items = [
     { label: "Wähle einen Nutzer", value: null },
