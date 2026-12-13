@@ -12,7 +12,7 @@ function BoardCard({ board, onDeleteBoard }: BoardCardProps) {
   const { isDark } = useOutletContext<{ isDark: boolean }>();
 
   return (
-    <Link to={`/devboards/boards/${board.boardId}`}>
+    <Link to={`/dev-board/${board.boardId}`}>
       <section
         className={`${isDark && "border-primary/30"} group bg-background flex justify-between border rounded-lg p-8 hover:cursor-pointer hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 ease-in-out`}
       >
