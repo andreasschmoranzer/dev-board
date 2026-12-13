@@ -52,7 +52,7 @@ function BoardColumnCard({
       return (
         <>
           <Card
-            className={`absolute inset-0 top-2 bottom-2 left-2 right-2 bg-background/90 flex flex-row justify-center items-center gap-2 border-dotted ${isDraggingOver && "border border-primary"}`}
+            className={`absolute inset-0 top-2 bottom-2 left-2 right-2 bg-background/90 flex flex-row justify-center items-center gap-2 ${isDraggingOver && "border border-primary"}`}
           >
             <CircleFadingPlus />
             <p>Hier ablegen</p>
