@@ -16,6 +16,26 @@
   }
 }
 
+/* Keep iOS WebKit from zooming focused fields, including those with utility font sizes. */
+@supports (-webkit-touch-callout: none) {
+  input:not(
+    [type="hidden"],
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"],
+    [type="color"],
+    [type="file"]
+  ),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
