@@ -1,5 +1,5 @@
 import { ChevronDownIcon, X } from "lucide-react";
-import { Button } from "../../ui/button";
+import { Button } from "../../../components/ui/button";
 import { useContext, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -62,7 +62,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
     title: taskTitle,
     description: taskDescription ?? "",
     responsibility: taskResponsibility ?? "",
-    deadline: date?.toISOString() ?? null,
+    deadline: date ? format(date, "yyyy-MM-dd") : null,
   };
 
   function addNewTask() {
@@ -74,6 +74,8 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
       setInvalidInput(true);
       return;
     }
+
+    console.log(newTask.deadline);
 
     onAddTask(newTask);
 
@@ -106,9 +108,9 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   }
 
   return (
-    <div className="bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+    <div className="bg-background absolute z-1 h-screen top-0 w-full flex flex-col lg:justify-center lg:bg-background/80">
       <div
-        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+        className={`bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"} `}
       >
         <div className="text-right">
           <Button

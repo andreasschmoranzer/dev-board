@@ -4,7 +4,7 @@ import { ArrowLeft, Check, Pencil, X } from "lucide-react";
 import { useEffect, useReducer, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BoardColumnCard from "./components/BoardColumnCard";
-import CreateTaskView from "@/components/layout/createView/CreateTaskView";
+import CreateTaskView from "@/routes/detailView/components/CreateTaskView";
 import { toast } from "@/components/ui/toast";
 import {
   deleteTask,
@@ -93,8 +93,6 @@ function DetailView() {
       boardId: boardId ?? "",
     });
 
-    console.log(taskToInsert);
-
     if (taskToInsert) {
       dispatchBoard({ type: "ADD_TASK", value: taskToInsert });
 
@@ -175,7 +173,7 @@ function DetailView() {
                 onUpdateTask={handleUpdateTask}
               />
             )}
-            <section className="w-[90%] max-w-96 mx-auto mt-6 sm:max-w-[unset]">
+            <section className="w-[90%] max-w-96 mx-auto my-6 sm:max-w-[unset]">
               <div className="flex flex-col gap-6 sm:items-start">
                 <div className="flex items-center gap-4">
                   <Link to={"/dev-board"} className="hover:cursor-pointer">
@@ -191,7 +189,7 @@ function DetailView() {
                         onChange={(e) => {
                           setEditBoardTitleValue(e.target.value);
                         }}
-                        className="font-bold"
+                        className="font-bold w-40 lg:w-60"
                         autoFocus
                       />
                     ) : (

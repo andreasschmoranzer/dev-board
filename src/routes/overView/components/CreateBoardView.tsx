@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { Button } from "../../ui/button";
+import { Button } from "../../../components/ui/button";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import type { BoardItem } from "@/types/BoardItem";
@@ -44,9 +44,9 @@ function CreateBoardView({
   }
 
   return (
-    <div className=" bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+    <div className=" bg-background absolute z-1 h-screen top-0 w-full flex flex-col lg:justify-center lg:bg-background/80">
       <div
-        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl`}
+        className={`bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"}`}
       >
         <div className="text-right">
           <Button
