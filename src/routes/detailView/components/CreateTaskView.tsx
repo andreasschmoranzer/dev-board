@@ -33,7 +33,12 @@ type CreateTaskViewProps = {
 
 function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const { userName } = useContext(UserNameContext);
-  const { toEditTask, setToEditTask } = useContext(BoardDetailViewContext);
+  const {
+    toEditTask,
+    setToEditTask,
+    displayCreateTaskView,
+    setDisplayCreateTaskView,
+  } = useContext(BoardDetailViewContext);
   const [invalidInput, setInvalidInput] = useState<boolean>(false);
   const { isDark } = useOutletContext<{ isDark: boolean }>();
 
@@ -47,8 +52,8 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
   const [date, setDate] = useState<Date | null>(
     toEditTask?.deadline ? new Date(toEditTask.deadline) : null,
   );
-  const { displayCreateTaskView, setDisplayCreateTaskView } = useContext(
-    BoardDetailViewContext,
+  const [column, setColumn] = useState<string>(
+    toEditTask?.status ?? displayCreateTaskView.column,
   );
 
   const items = [
@@ -57,8 +62,14 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
     { label: userName, value: userName },
   ];
 
+  const columns = [
+    { label: "ToDo", value: "ToDo" },
+    { label: "InProgress", value: "InProgress" },
+    { label: "Done", value: "Done" },
+  ];
+
   const newTask: InsertTask = {
-    status: displayCreateTaskView.column,
+    status: column,
     title: taskTitle,
     description: taskDescription ?? "",
     responsibility: taskResponsibility ?? "",
@@ -74,8 +85,6 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
       setInvalidInput(true);
       return;
     }
-
-    console.log(newTask.deadline);
 
     onAddTask(newTask);
 
@@ -97,7 +106,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
 
     if (!toEditTask) return;
 
-    const updatedTask = { ...newTask, taskId: toEditTask.taskId };
+    const updatedTask: UpdateTask = { ...newTask, taskId: toEditTask.taskId };
 
     onUpdateTask(updatedTask);
 
@@ -222,6 +231,31 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
               </PopoverContent>
             </Popover>
           </Field>
+          {toEditTask && (
+            <Field>
+              <FieldLabel htmlFor="task-status">Status</FieldLabel>
+              <Select
+                items={columns}
+                defaultValue={toEditTask.status}
+                onValueChange={(value) =>
+                  setColumn(value as "ToDo" | "InProgress" | "Done")
+                }
+              >
+                <SelectTrigger className="w-full border py-5">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup className="text-[max(16px,1em)]">
+                    {columns.map((column) => (
+                      <SelectItem key={column.value} value={column.value}>
+                        {column.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
         </div>
         <div className="flex flex-col gap-1 sm:flex-row sm:justify-end">
           <Button
