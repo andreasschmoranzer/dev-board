@@ -178,7 +178,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectGroup>
+                <SelectGroup className="text-[max(16px,1em)]">
                   {items.map((item) =>
                     item.value === "Dein Name" ? (
                       ""
@@ -200,7 +200,7 @@ function CreateTaskView({ onAddTask, onUpdateTask }: CreateTaskViewProps) {
                   <Button
                     variant={"outline"}
                     data-empty={!date}
-                    className="w-53 justify-between text-left font-normal data-[empty=true]:text-muted-foreground rounded-md py-5 border border-input"
+                    className="w-53 justify-between text-[max(16px,1em)] font-normal data-[empty=true]:text-muted-foreground rounded-md py-5 border border-input lg:text-xs"
                   >
                     {date ? (
                       format(date, "dd.MM.yyyy")
