@@ -4,7 +4,7 @@ import { ArrowLeft, Check, Pencil, X } from "lucide-react";
 import { useReducer, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BoardColumnCard from "./components/BoardColumnCard";
-import CreateTaskView from "@/components/layout/createView/CreateTaskView";
+import CreateTaskView from "./components/CreateTaskView";
 import { toast } from "@/components/ui/toast";
 import { checkIfBoardTitleIsInBoards, getBoardById } from "@/lib/api";
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";

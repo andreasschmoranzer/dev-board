@@ -1,5 +1,5 @@
 import { ChevronDownIcon, X } from "lucide-react";
-import { Button } from "../../ui/button";
+import { Button } from "@/components/ui/button";
 import { useContext, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -52,15 +52,25 @@ function CreateTaskView() {
 
   const [invalidInput, setInvalidInput] = useState<boolean>(false);
 
+  const [column, setColumn] = useState<"ToDo" | "InProgress" | "Done">(
+    displayCreateTaskView.column as "ToDo" | "InProgress" | "Done",
+  );
+
   const items = [
     { label: "Wähle einen Nutzer", value: null },
     { label: "Keine Zuweisung", value: "niemand" },
     { label: userName, value: userName },
   ];
 
+  const columns = [
+    { label: "ToDo", value: "ToDo" },
+    { label: "InProgress", value: "InProgress" },
+    { label: "Done", value: "Done" },
+  ];
+
   const newTask: Task = {
     id: String(Math.random()),
-    status: displayCreateTaskView.column as "ToDo" | "InProgress" | "Done",
+    status: column,
     title: taskTitle,
     description: taskDescription ?? "",
     responsibility: taskResponsibility ?? "",
@@ -221,6 +231,31 @@ function CreateTaskView() {
               </PopoverContent>
             </Popover>
           </Field>
+          {toEditTask && (
+            <Field>
+              <FieldLabel htmlFor="task-status">Status</FieldLabel>
+              <Select
+                items={columns}
+                defaultValue={toEditTask.status}
+                onValueChange={(value) =>
+                  setColumn(value as "ToDo" | "InProgress" | "Done")
+                }
+              >
+                <SelectTrigger className="w-full border py-5">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup className="text-[max(16px,1em)]">
+                    {columns.map((column) => (
+                      <SelectItem key={column.value} value={column.value}>
+                        {column.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
         </div>
         <div className="flex flex-col gap-1 sm:flex-row sm:justify-end">
           <Button

@@ -1,4 +1,4 @@
-import CreateBoardView from "@/components/layout/createView/CreateBoardView";
+import CreateBoardView from "./components/CreateBoardView";
 import BoardCard from "./components/BoardCard";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
