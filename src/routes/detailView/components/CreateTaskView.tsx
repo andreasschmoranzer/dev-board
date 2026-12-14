@@ -118,9 +118,9 @@ function CreateTaskView() {
   }
 
   return (
-    <div className="bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+    <div className="bg-background absolute z-1 h-screen top-0 w-full flex flex-col lg:justify-center lg:bg-background/80">
       <div
-        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+        className={`bg-background p-4 flex flex-col gap-6 w-full max-w-120 my-2 mx-auto overflow-auto sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"} `}
       >
         <div className="text-right">
           <Button
@@ -168,17 +168,43 @@ function CreateTaskView() {
               required
             />
           </Field>
+          {toEditTask && (
+            <Field>
+              <FieldLabel htmlFor="task-status">Status</FieldLabel>
+              <Select
+                items={columns}
+                defaultValue={toEditTask.status}
+                onValueChange={(value) =>
+                  setColumn(value as "ToDo" | "InProgress" | "Done")
+                }
+              >
+                <SelectTrigger className="w-full border py-5 border-primary ring-2 ring-primary/10">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup className="text-[max(16px,1em)]">
+                    {columns.map((column) => (
+                      <SelectItem key={column.value} value={column.value}>
+                        {column.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
           <Field>
             <FieldLabel htmlFor="task-description">Beschreibung</FieldLabel>
             <Textarea
               id="task-description"
+              className="h-40 overflow-auto scrollbar-none"
               placeholder="Was soll erledigt werden?"
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="task-description">Zugewiesen an</FieldLabel>
+            <FieldLabel htmlFor="task-responsibility">Zugewiesen an</FieldLabel>
             <Select
               items={items}
               defaultValue={taskResponsibility || null}
@@ -203,7 +229,7 @@ function CreateTaskView() {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="task-responsibility">Deadline</FieldLabel>
+            <FieldLabel>Deadline</FieldLabel>
             <Popover>
               <PopoverTrigger
                 render={
@@ -231,31 +257,6 @@ function CreateTaskView() {
               </PopoverContent>
             </Popover>
           </Field>
-          {toEditTask && (
-            <Field>
-              <FieldLabel htmlFor="task-status">Status</FieldLabel>
-              <Select
-                items={columns}
-                defaultValue={toEditTask.status}
-                onValueChange={(value) =>
-                  setColumn(value as "ToDo" | "InProgress" | "Done")
-                }
-              >
-                <SelectTrigger className="w-full border py-5">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup className="text-[max(16px,1em)]">
-                    {columns.map((column) => (
-                      <SelectItem key={column.value} value={column.value}>
-                        {column.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-          )}
         </div>
         <div className="flex flex-col gap-1 sm:flex-row sm:justify-end">
           <Button

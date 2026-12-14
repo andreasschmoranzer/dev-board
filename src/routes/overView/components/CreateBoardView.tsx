@@ -41,9 +41,9 @@ function CreateBoardView({
   }
 
   return (
-    <div className=" bg-background/80 absolute z-1 h-screen top-0 w-full flex flex-col justify-center">
+    <div className=" bg-background absolute z-1 h-screen top-0 w-full flex flex-col lg:justify-center lg:bg-background/80">
       <div
-        className={`border ${isDark && "border-primary/30"} bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto sm:rounded-xl `}
+        className={`bg-background p-4  flex flex-col gap-6 w-full max-w-120 mx-auto my-2 overflow-auto sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"}`}
       >
         <div className="text-right">
           <Button
