@@ -18,7 +18,18 @@
 
 /* Keep iOS WebKit from zooming focused fields, including those with utility font sizes. */
 @supports (-webkit-touch-callout: none) {
-  input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="color"], [type="file"]),
+  input:not(
+    [type="hidden"],
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"],
+    [type="color"],
+    [type="file"]
+  ),
   textarea,
   select {
     font-size: max(16px, 1em);
@@ -34,7 +45,7 @@
   --card-foreground: oklch(0.2435 0 0);
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0.2435 0 0);
-  --primary: oklch(0.4213 0.0716 198.7745);
+  --primary: oklch(54.615% 0.10493 90.234);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.9511 0.103 99.73);
   --secondary-foreground: oklch(0.3904 0.0766 67.2078);
