@@ -120,7 +120,7 @@ function CreateTaskView() {
   return (
     <div className="bg-background absolute z-1 h-screen top-0 w-full flex flex-col lg:justify-center lg:bg-background/80">
       <div
-        className={`bg-background p-4 flex flex-col gap-6 w-full max-w-120 my-2 mx-auto overflow-auto sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"} `}
+        className={`bg-background p-4 flex flex-col gap-6 w-full max-w-120 my-2 mx-auto overflow-auto scrollbar-none sm:rounded-xl lg:border ${isDark && "lg:border-primary/30"} `}
       >
         <div className="text-right">
           <Button
@@ -197,7 +197,7 @@ function CreateTaskView() {
             <FieldLabel htmlFor="task-description">Beschreibung</FieldLabel>
             <Textarea
               id="task-description"
-              className="h-40 overflow-auto scrollbar-none"
+              className="min-h-30 max-h-40 overflow-auto scrollbar-none"
               placeholder="Was soll erledigt werden?"
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
