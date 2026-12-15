@@ -32,7 +32,7 @@ function CreateBoardView({
 
     setBoards({
       type: "ADD_BOARD",
-      value: { id: String(Math.random()), title: boardTitle, tasks: [] },
+      value: { id: self.crypto.randomUUID(), title: boardTitle, tasks: [] },
     });
 
     setBoardTitle("");

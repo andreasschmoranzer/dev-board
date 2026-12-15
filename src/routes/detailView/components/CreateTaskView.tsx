@@ -69,7 +69,7 @@ function CreateTaskView() {
   ];
 
   const newTask: Task = {
-    id: String(Math.random()),
+    id: self.crypto.randomUUID(),
     status: column,
     title: taskTitle,
     description: taskDescription ?? "",
