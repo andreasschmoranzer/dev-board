@@ -1,26 +1,30 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Check, Pencil, X } from "lucide-react";
-import { useReducer, useState } from "react";
+import { useReducer, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import BoardColumnCard from "./components/BoardColumnCard";
 import CreateTaskView from "./components/CreateTaskView";
 import { toast } from "@/components/ui/toast";
 import { checkIfBoardTitleIsInBoards, getBoardById } from "@/lib/api";
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";
-import type { Task } from "@/types/BoardItem";
+import type { BoardItem, Task } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
 function DetailView() {
   const { boardId } = useParams();
 
+  const selectedBoard = getBoardById(boardId ?? "");
+
   const [editBoardName, setEditBoardName] = useState<boolean>(false);
-  const [startDragging, setStartDragging] = useState<string | boolean>(false);
+  const [toEditTask, setToEditTask] = useState<Task | undefined>();
   const [displayCreateTaskView, setDisplayCreateTaskView] = useState<{
     isVisible: boolean;
     column: string;
   }>({ isVisible: false, column: "" });
-  const selectedBoard = getBoardById(boardId ?? "");
+
+  const [startDragging, setStartDragging] = useState<string | boolean>(false);
+
   const [boardName, setBoardName] = useState<string>(
     selectedBoard?.title ?? "",
   );
@@ -44,7 +48,6 @@ function DetailView() {
     useBoardDetailReducer,
     selectedBoard,
   );
-  const [toEditTask, setToEditTask] = useState<Task | undefined>();
 
   function changeBoardTitle() {
     if (!board || boardName === "") {
