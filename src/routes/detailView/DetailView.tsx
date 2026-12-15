@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Check, Pencil, X } from "lucide-react";
-import { useReducer, useState, useEffect } from "react";
+import { useReducer, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BoardColumnCard from "./components/BoardColumnCard";
 import CreateTaskView from "./components/CreateTaskView";
 import { toast } from "@/components/ui/toast";
 import { checkIfBoardTitleIsInBoards, getBoardById } from "@/lib/api";
 import { useBoardDetailReducer } from "@/hooks/boardDetailReducer";
-import type { BoardItem, Task } from "@/types/BoardItem";
+import type { Task } from "@/types/BoardItem";
 import { BoardDetailViewContext } from "@/context/BoardDetailViewContext";
 
 function DetailView() {
