@@ -63,7 +63,11 @@ function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
         </>
       );
     } else if (!tasks || tasks.length === 0) {
-      return <em className="text-xs mt-6">Keine Tasks vorhanden</em>;
+      return (
+        <em className="text-sm font-stretch-semi-condensed mt-6">
+          Keine Tasks vorhanden
+        </em>
+      );
     } else {
       return taskContent;
     }
@@ -85,7 +89,9 @@ function BoardColumnCard({ boardTitle, tasks }: BoardColumnCardProps) {
       <div className="flex justify-between items-center border-b">
         <div className="inline-flex items-baseline p-4">
           <h3 className="font-semibold text-sm">{boardTitle}</h3>
-          <span className="ml-2 text-sm">{tasks.length}</span>
+          <span className="ml-2 text-sm font-stretch-semi-condensed">
+            {tasks.length}
+          </span>
         </div>
         <Button
           variant="ghost"
