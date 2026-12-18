@@ -197,7 +197,7 @@ function CreateTaskView() {
             <FieldLabel htmlFor="task-description">Beschreibung</FieldLabel>
             <Textarea
               id="task-description"
-              className="min-h-30 max-h-40 overflow-auto scrollbar-none"
+              className="min-h-30 max-h-35 overflow-auto scrollbar-none"
               placeholder="Was soll erledigt werden?"
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
