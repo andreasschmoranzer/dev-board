@@ -146,56 +146,6 @@ export async function deleteTask(id: string): Promise<boolean> {
   return true;
 }
 
-// LocalStorage
-
-export function fetchBoardsFromLocalStorage(): BoardItem[] {
-  const storedBoards = localStorage.getItem(LOCALSTORAGE_KEY_BOARDS);
-
-  if (!storedBoards) {
-    return [];
-  }
-
-  try {
-    const boards: BoardItem[] = JSON.parse(storedBoards);
-    return Array.isArray(boards)
-      ? boards
-      : []; /* Array.isArray(boards) prüft, ob das Ergebnis von JSON.parse tatsächlich ein Array ist. Ist das der Fall, wird boards zurückgegeben. Andernfalls wird ein leeres Array [] zurückgegeben. */
-  } catch (error) {
-    console.error("Boards im localStorage sind fehlerhaft:", error);
-    return [];
-  }
-}
-
-export function saveBoardsToLocalStorage(boards: BoardItem[]) {
-  return localStorage.setItem(LOCALSTORAGE_KEY_BOARDS, JSON.stringify(boards));
-}
-
-export function getBoardById(id: string): BoardItem | undefined {
-  const boards = fetchBoardsFromLocalStorage();
-  return boards.find((board) => board.boardId === id);
-}
-
-export function checkIfBoardTitleIsInBoards(title: string): boolean {
-  const boards = fetchBoardsFromLocalStorage();
-  return boards.some((board) => board.title === title);
-}
-
-export function saveBoard(board: BoardItem): void {
-  const boards = fetchBoardsFromLocalStorage();
-
-  const updatedBoards = boards.map((item) => {
-    if (item.boardId === board.boardId) {
-      return board;
-    } else {
-      return item;
-    }
-  });
-
-  console.log(updatedBoards);
-
-  saveBoardsToLocalStorage(updatedBoards);
-}
-
 // Handle UserName Local Storage
 
 export function fetchUserNameFromLocalStorage(): string {
