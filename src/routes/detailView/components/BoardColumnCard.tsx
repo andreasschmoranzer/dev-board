@@ -61,7 +61,9 @@ function BoardColumnCard({
         </>
       );
     } else if (!tasks || tasks.length === 0) {
-      return <em className="text-xs mt-6">Keine Tasks vorhanden</em>;
+      return (
+        <em className="text-sm font-medium mt-6">Keine Tasks vorhanden</em>
+      );
     } else {
       return taskContent;
     }
@@ -70,7 +72,7 @@ function BoardColumnCard({
   return (
     <div
       data-attribute={boardTitle}
-      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_60%,transparent)] transition-all duration-300 ease-in-out`}
+      className={`bg-background border ${isDark && "border-primary/30"} rounded-lg hover:shadow-[0_25px_50px_-12px_color-mix(in_oklab,var(--primary)_40%,transparent)] transition-all duration-300 ease-in-out`}
       onDragEnter={() => setIsDraggingOver(true)}
       onDragOver={(e) => {
         e.preventDefault();
@@ -80,10 +82,10 @@ function BoardColumnCard({
       onDragLeave={() => setIsDraggingOver(false)}
       onDrop={(e) => handleDrop(e)}
     >
-      <div className="flex justify-between items-center border-b">
+      <div className="flex justify-between items-center">
         <div className="inline-flex items-baseline p-4">
           <h3 className="font-semibold text-sm">{boardTitle}</h3>
-          <span className="ml-2 text-sm">{tasks.length}</span>
+          <span className="ml-2 text-sm font-medium">{tasks.length}</span>
         </div>
         <Button
           variant="ghost"
