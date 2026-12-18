@@ -8,9 +8,13 @@ export type BoardsManagementAction =
   | { type: "SET_BOARDS"; value: BoardItem[] };
 
 export function useBoardsManagementReducer(
-  prevBoards: BoardItem[],
+  prevBoards: BoardItem[] | undefined,
   action: BoardsManagementAction,
 ) {
+  if (!prevBoards) {
+    prevBoards = [];
+  }
+
   let updatedBoards: BoardItem[] = prevBoards;
 
   switch (action.type) {

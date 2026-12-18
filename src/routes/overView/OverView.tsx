@@ -14,7 +14,7 @@ import { toast } from "@/components/ui/toast";
 import { Skeleton } from "@/components/ui/skeleton";
 
 function OverView() {
-  const [boards, setBoards] = useReducer(useBoardsManagementReducer, []);
+  const [boards, setBoards] = useReducer(useBoardsManagementReducer, undefined);
   const [displayCreateBoardView, setDisplayCreateBoardView] =
     useState<boolean>(false);
 
