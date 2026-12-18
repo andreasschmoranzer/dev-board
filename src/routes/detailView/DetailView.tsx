@@ -68,7 +68,7 @@ function DetailView() {
   }
 
   async function handleChangeBoardTitle() {
-    if (editBoardTitleValue === "") {
+    if (!board || editBoardTitleValue === "") {
       toast.add({
         type: "error",
         description: "Es fehlt der Board Title.",
