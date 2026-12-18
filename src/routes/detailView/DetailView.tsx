@@ -68,8 +68,11 @@ function DetailView() {
   }
 
   async function handleChangeBoardTitle() {
-    if (!board) {
-      alert("Es fehlt der Board Title");
+    if (editBoardTitleValue === "") {
+      toast.add({
+        type: "error",
+        description: "Es fehlt der Board Title.",
+      });
       return;
     }
 
@@ -208,10 +211,7 @@ function DetailView() {
                       <Button
                         variant="outline"
                         onClick={() => {
-                          dispatchBoard({
-                            type: "UPDATE_BOARD_NAME",
-                            value: editBoardTitleValue,
-                          });
+                          setEditBoardTitleValue(board?.title ?? "");
                           setEditBoardTitleView(false);
                         }}
                       >
