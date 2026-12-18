@@ -8,7 +8,6 @@ import type {
 } from "@/types/BoardItem";
 import supabase from "./db";
 
-const LOCALSTORAGE_KEY_BOARDS: string = "kanban-boards";
 const LOCALSTORAGE_KEY_USERNAME: string = "kanban-username";
 
 export async function fetchBoardsFromSupabase(): Promise<BoardItem[]> {
